@@ -1,4 +1,5 @@
 import { MaintenanceForm } from "@/components/organisms/admin/config/maintenance-form";
+import { audienceRoleOptions } from "@/lib/maintenance/server";
 import { requirePagePermission } from "@/lib/page-auth";
 
 export default async function NewMaintenancePage() {
@@ -13,7 +14,7 @@ export default async function NewMaintenancePage() {
           Rige desde que lo guardás, salvo que programes el inicio.
         </p>
       </div>
-      <MaintenanceForm />
+      <MaintenanceForm roles={await audienceRoleOptions()} />
     </div>
   );
 }

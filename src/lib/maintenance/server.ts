@@ -11,6 +11,7 @@ import {
   windowState,
   type MaintenanceSnapshot,
   type MaintenanceWindowView,
+  type AudienceRoleOption,
   type StatefulWindow,
   type Viewer,
 } from "./evaluate";
@@ -246,4 +247,12 @@ export async function getViewerForRegisteredUser(
     roleKey: role?.key ?? null,
     isSuperadmin: role?.isSuperadmin === true,
   };
+}
+
+/** Los roles que se pueden elegir en una audiencia: todos menos los superadmin (nunca se los afecta). */
+export async function audienceRoleOptions(): Promise<AudienceRoleOption[]> {
+  return (await listRoles())
+    .filter((r) => !r.isSuperadmin)
+    .map((r) => ({ key: r.key, name: r.name }))
+    .sort((a, b) => a.name.localeCompare(b.name, "es"));
 }

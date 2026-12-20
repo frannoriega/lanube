@@ -39,12 +39,18 @@ import { apiErrorMessage, apiSend, invalidateApi } from "@/lib/api/client";
 import { dateTimeLocalToMs, msToDateTimeLocal } from "@/lib/events/datetime";
 import {
   ALL_AREA,
+  AUDIENCE_NO_ROLE,
+  areaSupportsAudience,
   MAINTENANCE_AREAS,
   MAINTENANCE_AREA_IDS,
   MAINTENANCE_MODES,
   MAINTENANCE_MODE_DESCRIPTIONS,
   MAINTENANCE_MODE_LABELS,
 } from "@/lib/maintenance/areas";
+import {
+  describeAudience,
+  type AudienceRoleOption,
+} from "@/lib/maintenance/evaluate";
 import { MAINTENANCE_PRESETS } from "@/lib/maintenance/presets";
 import {
   maintenanceInputSchema,
@@ -72,10 +78,13 @@ const EMPTY: MaintenanceInput = {
 export function MaintenanceForm({
   windowId,
   defaultValues = EMPTY,
+  roles = [],
 }: {
   /** Id de la ventana al editar; ausente al crear. */
   windowId?: string;
   defaultValues?: MaintenanceInput;
+  /** Roles elegibles en la audiencia (sin superadmin: a ese rol nunca se lo afecta). */
+  roles?: AudienceRoleOption[];
 }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
@@ -87,6 +96,11 @@ export function MaintenanceForm({
 
   const values = form.watch();
   const globalSelected = values.areas.includes(ALL_AREA);
+  // La audiencia solo se puede elegir si TODAS las áreas marcadas la admiten (milestone 47).
+  const audienceAllowed =
+    values.areas.length > 0 && values.areas.every(areaSupportsAudience);
+  const roleName = (key: string) =>
+    roles.find((r) => r.key === key)?.name ?? null;
   // Los toggles de "programar inicio" / "tiene fin" se derivan de los valores: apagarlos
   // vuelve el extremo a "nulo" (rige ya / sin fin previsto).
   const scheduledStart = values.startsAt != null;
@@ -116,6 +130,16 @@ export function MaintenanceForm({
     }
     next = Array.from(new Set(next));
     form.setValue("areas", next, { shouldDirty: true, shouldValidate: true });
+    // Si ya no todas admiten audiencia, se vuelve a «todas las personas» (el esquema la rechaza).
+    if (
+      form.getValues("audience").length > 0 &&
+      !(next.length > 0 && next.every(areaSupportsAudience))
+    ) {
+      form.setValue("audience", [], {
+        shouldDirty: true,
+        shouldValidate: true,
+      });
+    }
   };
 
   const onSubmit = async (input: MaintenanceInput) => {
@@ -306,6 +330,63 @@ export function MaintenanceForm({
                       <FormMessage />
                     </FormItem>
                   )}
+                />
+                <FormField
+                  control={form.control}
+                  name="audience"
+                  render={({ field }) => {
+                    const toggle = (key: string, on: boolean) =>
+                      field.onChange(
+                        on
+                          ? [...field.value, key]
+                          : field.value.filter((k: string) => k !== key),
+                      );
+                    const options: AudienceRoleOption[] = [
+                      {
+                        key: AUDIENCE_NO_ROLE,
+                        name: "Cuentas sin rol (usuarios)",
+                      },
+                      ...roles,
+                    ];
+                    return (
+                      <FormItem>
+                        <FormLabel>A quién aplica</FormLabel>
+                        <FormDescription>
+                          {audienceAllowed
+                            ? "Sin elegir ninguno, aplica a todas las personas. Un superadmin nunca queda afectado."
+                            : "Disponible solo cuando todas las áreas elegidas lo admiten (hoy, «Reservas de usuarios»). Las demás afectan a todas las personas."}
+                        </FormDescription>
+                        <div className="space-y-2">
+                          {options.map((o) => (
+                            <label
+                              key={o.key}
+                              className={cn(
+                                "flex items-center gap-3 rounded-md border p-3 text-sm",
+                                audienceAllowed
+                                  ? "cursor-pointer"
+                                  : "cursor-not-allowed opacity-50",
+                              )}
+                            >
+                              <Checkbox
+                                disabled={!audienceAllowed}
+                                checked={field.value.includes(o.key)}
+                                onCheckedChange={(c) =>
+                                  toggle(o.key, c === true)
+                                }
+                              />
+                              <span className="font-medium">{o.name}</span>
+                            </label>
+                          ))}
+                        </div>
+                        {audienceAllowed ? (
+                          <p className="text-sm font-medium">
+                            Afecta a: {describeAudience(field.value, roleName)}
+                          </p>
+                        ) : null}
+                        <FormMessage />
+                      </FormItem>
+                    );
+                  }}
                 />
               </FormSection>
 

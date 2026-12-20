@@ -26,7 +26,12 @@ import {
   MAINTENANCE_MODE_LABELS,
   maintenanceAreaLabel,
 } from "@/lib/maintenance/areas";
-import type { WindowState } from "@/lib/maintenance/evaluate";
+import {
+  describeAudience,
+  isMemberOnlyWindow,
+  type AudienceRoleOption,
+  type WindowState,
+} from "@/lib/maintenance/evaluate";
 import type { AdminMaintenanceWindow } from "@/lib/maintenance/server";
 import type { ColumnDef } from "@tanstack/react-table";
 import { Pencil, Plus, Power } from "lucide-react";
@@ -68,7 +73,12 @@ function windowSummary(w: AdminMaintenanceWindow): string {
   return `${from} → ${w.endsAt != null ? fmt(w.endsAt) : "sin fin previsto"}`;
 }
 
-export function MaintenanceManager() {
+export function MaintenanceManager({
+  roles = [],
+}: {
+  /** Roles elegibles en una audiencia, para mostrar sus nombres. */
+  roles?: AudienceRoleOption[];
+}) {
   const { data, error, firstTime, refetch } = useApi<AdminMaintenanceWindow[]>(
     "/api/admin/maintenance",
   );
@@ -127,6 +137,15 @@ export function MaintenanceManager() {
       cell: ({ row }) => (
         <span className="text-sm text-muted-foreground">
           {row.original.areas.map(maintenanceAreaLabel).join(", ")}
+          {isMemberOnlyWindow(row.original) ? (
+            <span className="block text-xs">
+              Afecta a:{" "}
+              {describeAudience(
+                row.original.audience,
+                (k) => roles.find((r) => r.key === k)?.name ?? null,
+              )}
+            </span>
+          ) : null}
         </span>
       ),
     },

@@ -1,4 +1,5 @@
 import { MaintenanceManager } from "@/components/organisms/admin/config/maintenance-manager";
+import { audienceRoleOptions } from "@/lib/maintenance/server";
 import { requirePagePermission } from "@/lib/page-auth";
 
 export default async function MaintenancePage() {
@@ -14,7 +15,7 @@ export default async function MaintenancePage() {
           parte del sitio en solo lectura.
         </p>
       </div>
-      <MaintenanceManager />
+      <MaintenanceManager roles={await audienceRoleOptions()} />
     </div>
   );
 }

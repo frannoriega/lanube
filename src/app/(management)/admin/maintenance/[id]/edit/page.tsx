@@ -1,7 +1,11 @@
 import { MaintenanceForm } from "@/components/organisms/admin/config/maintenance-form";
 import { nowMs } from "@/lib/clock";
 import { windowState } from "@/lib/maintenance/evaluate";
-import { getMaintenanceWindow, toView } from "@/lib/maintenance/server";
+import {
+  audienceRoleOptions,
+  getMaintenanceWindow,
+  toView,
+} from "@/lib/maintenance/server";
 import { requirePagePermission } from "@/lib/page-auth";
 import { notFound, redirect } from "next/navigation";
 
@@ -28,6 +32,7 @@ export default async function EditMaintenancePage({
       </div>
       <MaintenanceForm
         windowId={view.id}
+        roles={await audienceRoleOptions()}
         defaultValues={{
           title: view.title,
           reasonMd: view.reasonMd,

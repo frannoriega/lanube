@@ -204,6 +204,28 @@ export function isGlobalReadOnly(
   );
 }
 
+/** Una opción de la audiencia en el formulario: un rol (no superadmin) con su nombre legible. */
+export type AudienceRoleOption = { key: string; name: string };
+
+/**
+ * La audiencia en lenguaje llano, para el formulario, el panel y la auditoría. Vacía = «Todas
+ * las personas»; nunca lista a un superadmin (no se lo afecta, y se aclara). Una clave que ya
+ * no existe se muestra tal cual.
+ */
+export function describeAudience(
+  audience: readonly string[],
+  roleName: (key: string) => string | null = () => null,
+): string {
+  if (audience.length === 0) return "Todas las personas (menos superadmin)";
+  return audience
+    .map((a) =>
+      a === AUDIENCE_NO_ROLE
+        ? "Cuentas sin rol (usuarios)"
+        : (roleName(a) ?? a),
+    )
+    .join(", ");
+}
+
 /** Dónde se dibuja el aviso (milestone 47). */
 export type BannerPlacement = "public" | "auth" | "management";
 
