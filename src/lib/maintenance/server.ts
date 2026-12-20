@@ -1,6 +1,6 @@
 import "server-only";
 import { nowMs } from "@/lib/clock";
-import { listRoles } from "@/lib/db/roles";
+import { getRoleById, listRoles } from "@/lib/db/roles";
 import { prisma } from "@/lib/prisma";
 import type { MaintenanceWindow } from "@/generated/prisma/client";
 import type { MaintenanceInput } from "@/lib/schemas/maintenance";
@@ -227,4 +227,23 @@ export async function audienceRoleError(
   return missing.length
     ? `No existe el rol de la audiencia: ${missing.join(", ")}`
     : null;
+}
+
+/**
+ * Quién es esta cuenta para las ventanas con audiencia: la clave de su rol (`null` = sin rol)
+ * y si es superadmin. Se lee del registro en cada pedido (nada que venga del cliente). Si la
+ * cuenta no existe lanza: no hay a quién aplicarle la regla, y el pedido tiene que fallar.
+ */
+export async function getViewerForRegisteredUser(
+  registeredUserId: string,
+): Promise<Viewer> {
+  const row = await prisma.registeredUser.findUniqueOrThrow({
+    where: { id: registeredUserId },
+    select: { roleId: true },
+  });
+  const role = await getRoleById(row.roleId);
+  return {
+    roleKey: role?.key ?? null,
+    isSuperadmin: role?.isSuperadmin === true,
+  };
 }

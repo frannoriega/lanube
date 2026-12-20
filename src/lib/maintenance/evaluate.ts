@@ -247,5 +247,15 @@ export function blockedMessage(
     : `El sitio está en modo solo lectura por mantenimiento (${w.title}). Podés ver tu información, pero no hacer cambios por ahora.`;
 }
 
+/**
+ * Texto para quien chocó con la pausa de reservas de usuarios (área `user-reservations`).
+ * Dice qué sigue andando, porque «no se puede» a secas hace pensar que se rompió la cuenta.
+ */
+export function userReservationsPausedMessage(
+  w: Pick<MaintenanceWindowView, "title">,
+): string {
+  return `Por ahora no se pueden pedir reservas nuevas (${w.title}). Podés seguir viendo y cancelando las tuyas.`;
+}
+
 /** Código que acompaña al 503 para que el cliente lo reconozca. */
 export const MAINTENANCE_CODE = "MAINTENANCE";

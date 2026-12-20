@@ -14,6 +14,11 @@ import {
 } from "@/lib/db/reservationTypes";
 import { getSpaceById } from "@/lib/db/spaces";
 import { DomainError } from "@/lib/errors";
+import { userReservationsPausedMessage } from "@/lib/maintenance/evaluate";
+import {
+  getUserReservationsBlock,
+  getViewerForRegisteredUser,
+} from "@/lib/maintenance/server";
 import { prisma } from "@/lib/prisma";
 import { unixMsToDate } from "@/lib/unix-ms";
 import {
@@ -72,6 +77,15 @@ export async function requestUserReservation(
   registeredUserId: string,
   input: RequestUserReservationInput,
 ): Promise<ReservationWithRelations> {
+  // Pausa de reservas de usuarios (milestone 47). Va **primero**: quien está en pausa tiene que
+  // ver ese motivo y no un error de validación. Falla cerrado (si no se puede leer la ventana,
+  // no se reserva) y no alcanza a un superadmin ni a quien no está en la audiencia. Es el único
+  // punto por el que pasan la web y el conector MCP. **Cancelar no la consulta** a propósito.
+  const pause = await getUserReservationsBlock(
+    await getViewerForRegisteredUser(registeredUserId),
+  );
+  if (pause) throw new DomainError(userReservationsPausedMessage(pause), 503);
+
   // Un espacio no reservable responde igual que uno inexistente: la página de reserva ya
   // daba 404, pero la API aceptaba el id igual (se cerró al extraer esto, milestone 20).
   const space = await getSpaceById(input.spaceId);
