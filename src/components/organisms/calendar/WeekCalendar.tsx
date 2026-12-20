@@ -91,13 +91,22 @@ interface WeekCalendarProps {
    * acota la navegación; el servidor lo vuelve a aplicar con los permisos de la sesión.
    */
   horizonDays?: number;
+  /**
+   * Reservas en pausa para esta persona (milestone 47): el calendario se sigue viendo, pero no
+   * se puede abrir el formulario de reserva (ni arrastrando, ni tocando, ni por teclado). El
+   * texto es el aviso que se muestra al intentarlo con teclado; el motivo completo lo muestra
+   * quien monta el calendario. El servidor igual lo rechaza: esto es solo para no ofrecerlo.
+   */
+  bookingPausedMessage?: string | null;
 }
 
 export function WeekCalendar({
   apiEndpoint,
   userId,
   horizonDays,
+  bookingPausedMessage = null,
 }: WeekCalendarProps) {
+  const paused = bookingPausedMessage != null;
   const { now, alignRevision } = useServerTime();
 
   // Week navigation — initialised from the server-aligned clock only once
@@ -345,6 +354,7 @@ export function WeekCalendar({
   const handleMouseDown = useCallback(
     (e: React.MouseEvent, dayIndex: number) => {
       e.preventDefault();
+      if (paused) return;
       const posInfo = getPositionInfo(e, dayIndex);
       if (!posInfo || posInfo.afterClose) return;
 
@@ -370,7 +380,7 @@ export function WeekCalendar({
       setDragStart(posInfo);
       setDragCurrent(posInfo);
     },
-    [getPositionInfo, overlapsUnavailableOrReservation, now],
+    [getPositionInfo, overlapsUnavailableOrReservation, now, paused],
   );
 
   // Handle mouse move - update drag
@@ -483,6 +493,10 @@ export function WeekCalendar({
    */
   const openBookingForDay = useCallback(
     (day: Date) => {
+      if (bookingPausedMessage != null) {
+        toast.error(bookingPausedMessage);
+        return;
+      }
       // Hoy no se ofrece lo que ya pasó: el formulario abre en el primer turno reservable
       // (p. ej. a las 15:10, a las 15:15), no a la apertura, que el servidor rechazaría.
       const startMinutes = firstBookableMinutes(day, now());
@@ -496,7 +510,7 @@ export function WeekCalendar({
       setEndTime(minutesToTime(endMinutes));
       setDialogOpen(true);
     },
-    [now],
+    [now, bookingPausedMessage],
   );
 
   /**
@@ -546,7 +560,7 @@ export function WeekCalendar({
 
   const handleTapStart = useCallback(
     (e: React.PointerEvent, dayIdx: number) => {
-      if (e.pointerType === "mouse") return;
+      if (e.pointerType === "mouse" || paused) return;
       tapRef.current = {
         pointerId: e.pointerId,
         x: e.clientX,
@@ -554,7 +568,7 @@ export function WeekCalendar({
         dayIdx,
       };
     },
-    [],
+    [paused],
   );
 
   const handleTapMove = useCallback((e: React.PointerEvent) => {
