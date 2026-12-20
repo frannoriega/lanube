@@ -15,8 +15,12 @@ const BCRYPT_ROUNDS = 12;
 
 // Role keys seeded by migration 20260924000000_dynamic_roles. The seed looks roles up by
 // key rather than hardcoding ids, so a rename in the admin UI doesn't break it.
+//
+// There is no entry for the plain users (`u1…u30`): they get **no role** (`roleId` NULL, the
+// base tier), exactly like an account created through the sign-up form. The `USER` row the
+// migration inserts is not used (milestone 47: the maintenance audience «Cuentas sin rol»
+// matches only NULL, so seeding dev users with that row would hide them from it).
 const RoleKey = {
-  USER: "USER",
   ADMIN: "ADMIN",
   SUPERADMIN: "SUPERADMIN",
 } as const;
@@ -64,7 +68,7 @@ function generateUsers(): Array<{
   dni: string;
   institution: string | null;
   reasonToJoin: string;
-  roleKey: RoleKey;
+  roleKey: RoleKey | null;
 }> {
   const users: Array<{
     email: string;
@@ -74,7 +78,7 @@ function generateUsers(): Array<{
     dni: string;
     institution: string | null;
     reasonToJoin: string;
-    roleKey: RoleKey;
+    roleKey: RoleKey | null;
   }> = [];
 
   for (let i = 1; i <= 30; i++) {
@@ -86,7 +90,7 @@ function generateUsers(): Array<{
       dni: `2000000${i}`,
       institution: "La Nube (desarrollo)",
       reasonToJoin: "Usuario de ejemplo generado por prisma/seed.ts",
-      roleKey: RoleKey.USER,
+      roleKey: null,
     });
   }
 
@@ -127,8 +131,9 @@ async function seedExampleUsers() {
   const roleIdByKey = new Map(roleRows.map((role) => [role.key, role.id]));
 
   for (const u of users) {
-    const roleId = roleIdByKey.get(u.roleKey) ?? null;
-    if (!roleId) {
+    // `roleKey: null` = base tier (no role); any other key must exist.
+    const roleId = u.roleKey ? (roleIdByKey.get(u.roleKey) ?? null) : null;
+    if (u.roleKey && !roleId) {
       throw new Error(
         `[seed] Role "${u.roleKey}" not found — run the migrations before seeding.`,
       );
@@ -186,7 +191,7 @@ async function seedExampleUsers() {
     });
 
     console.log(
-      `[seed] User ready: ${u.email} (password: ${u.password}) role=${u.roleKey}`,
+      `[seed] User ready: ${u.email} (password: ${u.password}) role=${u.roleKey ?? "(none)"}`,
     );
   }
 }

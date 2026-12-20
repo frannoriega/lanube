@@ -26,6 +26,10 @@ model MaintenanceWindow {
   /// Ids del catálogo de áreas (`MAINTENANCE_AREAS`); `"all"` = todo el sitio. Es texto y no
   /// un enum a propósito: sumar un área es una línea de código, no una migración.
   areas    String[]
+  /// A quién aplica (milestone 47): claves de rol (`Role.key`) o `"@none"` (cuentas sin rol).
+  /// **Vacía = todas las personas** (toda ventana anterior). Solo las áreas con
+  /// `supportsAudience` (`areas.ts`) la admiten; un superadmin nunca queda afectado.
+  audience String[] @default([])
   startsAt BigInt?         @map("starts_at")
   endsAt   BigInt?         @map("ends_at")
   /// Se completa al terminarla a mano ("Finalizar ahora").
