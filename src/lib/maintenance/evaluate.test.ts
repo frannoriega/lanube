@@ -343,8 +343,10 @@ describe("dónde se muestra una ventana", () => {
       "news",
     ]);
   });
-  it("el ingreso las muestra a cualquiera", () => {
-    expect(windowsForPlacement([common, pause], "auth", null)).toHaveLength(2);
+  it("el ingreso muestra solo las «de miembros», a cualquiera", () => {
+    expect(ids(windowsForPlacement([common, pause], "auth", null))).toEqual([
+      "user-reservations",
+    ]);
   });
   it("dentro de la app, solo a quien pertenece a la audiencia", () => {
     expect(windowsForPlacement([pause], "management", USER)).toHaveLength(1);

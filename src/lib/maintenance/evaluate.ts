@@ -221,9 +221,13 @@ export function isMemberOnlyWindow(
 }
 
 /**
- * Las ventanas que se muestran en un lugar para quien mira. Las comunes, en todos. Las «de
- * miembros»: nunca en las páginas públicas; en las pantallas de ingreso sí (todavía no se
- * sabe quién es); y dentro de la app solo para quien pertenece a la audiencia.
+ * Las ventanas que se muestran en un lugar para quien mira.
+ *
+ * - `public` y `management`: las comunes, siempre (como antes). Las «de miembros» nunca en lo
+ *   público; dentro de la app solo para quien pertenece a la audiencia.
+ * - `auth` (pantallas de ingreso): **solo** las «de miembros», para cualquiera (todavía no se
+ *   sabe quién es). Las comunes ya se avisan ahí con el aviso del formulario que apagan
+ *   (`AreaMaintenanceNotice`): no se duplican.
  */
 export function windowsForPlacement(
   windows: readonly StatefulWindow[],
@@ -231,9 +235,10 @@ export function windowsForPlacement(
   viewer: Viewer | null,
 ): StatefulWindow[] {
   return windows.filter((w) => {
-    if (!isMemberOnlyWindow(w)) return true;
+    const memberOnly = isMemberOnlyWindow(w);
+    if (placement === "auth") return memberOnly;
+    if (!memberOnly) return true;
     if (placement === "public") return false;
-    if (placement === "auth") return true;
     return audienceApplies(w.audience, viewer);
   });
 }

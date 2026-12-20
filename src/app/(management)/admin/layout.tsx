@@ -35,6 +35,7 @@ export default async function AdminLayout({ children }: AdminLayoutProps) {
   const user: CurrentUser = {
     ...(serializeJson(registeredUser) as unknown as RegisteredUser),
     role: resolved?.role?.name ?? null,
+    roleKey: resolved?.role?.key ?? null,
     isSuperadmin: resolved?.permissions.isSuperadmin ?? false,
     permissions: [...(resolved?.permissions.permissions ?? [])],
   };

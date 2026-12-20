@@ -1,10 +1,17 @@
 "use client";
 
 import { Markdown } from "@/components/molecules/markdown";
-import { useMaintenanceWindows } from "@/components/providers/maintenance";
+import {
+  useMaintenanceViewer,
+  useMaintenanceWindows,
+} from "@/components/providers/maintenance";
 import { cn } from "@/lib/utils";
 import { MAINTENANCE_MODE_LABELS } from "@/lib/maintenance/areas";
-import type { StatefulWindow } from "@/lib/maintenance/evaluate";
+import {
+  windowsForPlacement,
+  type BannerPlacement,
+  type StatefulWindow,
+} from "@/lib/maintenance/evaluate";
 import { CalendarClock, Construction, Info } from "lucide-react";
 
 /** Fecha y hora en español, 24 h, en la zona de quien mira (nunca la del idioma del navegador). */
@@ -108,12 +115,23 @@ export function MaintenanceMessage({
 }
 
 /**
- * El aviso del sitio (milestone 22): todas las ventanas vigentes y las próximas, apiladas.
- * No renderiza nada si no hay ninguna, así que dejarlo montado en los layouts no cuesta
- * nada. Se muestra en el sitio público, en el panel y en las páginas de inscripción.
+ * El aviso del sitio (milestone 22): las ventanas vigentes y las próximas, apiladas. No
+ * renderiza nada si no hay ninguna, así que dejarlo montado en los layouts no cuesta nada.
+ *
+ * `placement` dice **dónde** está montado (milestone 47): las ventanas «de miembros» (con
+ * audiencia, como la pausa de reservas de usuarios) no se muestran en lo público, sí en el
+ * ingreso, y dentro de la app solo a quien pertenece a la audiencia. Ver `windowsForPlacement`.
  */
-export function MaintenanceBanner({ className }: { className?: string }) {
-  const windows = useMaintenanceWindows();
+export function MaintenanceBanner({
+  placement,
+  className,
+}: {
+  placement: BannerPlacement;
+  className?: string;
+}) {
+  const all = useMaintenanceWindows();
+  const viewer = useMaintenanceViewer();
+  const windows = windowsForPlacement(all, placement, viewer);
   if (windows.length === 0) return null;
   return (
     <div className={cn("space-y-2", className)}>

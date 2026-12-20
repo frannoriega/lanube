@@ -17,7 +17,10 @@ export default function PublicLayout({
       >
         Ir al contenido principal
       </a>
-      <MaintenanceBanner className="relative z-40 px-4 py-2 lg:px-16" />
+      <MaintenanceBanner
+        placement="public"
+        className="relative z-40 px-4 py-2 lg:px-16"
+      />
       <Header />
       <main id="main-content">
         <Container>{children}</Container>

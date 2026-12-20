@@ -534,7 +534,7 @@ export default function ManagementLayout({
           {/* Page content */}
           <main id="main-content" className="py-6">
             <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 sm:px-6 lg:px-8">
-              <MaintenanceBanner />
+              <MaintenanceBanner placement="management" />
               <ManagementBreadcrumbs userType={userType} spaceNav={spaceNav} />
               {children}
             </div>

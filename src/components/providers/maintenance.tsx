@@ -1,5 +1,6 @@
 "use client";
 
+import { UserContext } from "@/components/providers/user";
 import { useApi } from "@/hooks/use-api";
 import { invalidateApi } from "@/lib/api/client";
 import type { MaintenanceAreaId } from "@/lib/maintenance/areas";
@@ -7,6 +8,7 @@ import {
   findWriteBlockForArea,
   type MaintenanceSnapshot,
   type StatefulWindow,
+  type Viewer,
 } from "@/lib/maintenance/evaluate";
 import { createContext, useContext, useEffect } from "react";
 
@@ -58,11 +60,24 @@ export function useMaintenanceWindows(): StatefulWindow[] {
 }
 
 /**
+ * Quién mira, para las ventanas con audiencia (milestone 47): sale del usuario que resuelven
+ * los layouts de `/user` y `/admin`. `null` en el sitio público y en el ingreso (no se sabe).
+ */
+export function useMaintenanceViewer(): Viewer | null {
+  const user = useContext(UserContext);
+  if (!user) return null;
+  return { roleKey: user.roleKey, isSuperadmin: user.isSuperadmin };
+}
+
+/**
  * La ventana vigente que impide escribir en `area` (o `null`). Un formulario la usa para
- * deshabilitar su botón y mostrar el motivo **antes** de que la persona lo complete.
+ * deshabilitar su botón y mostrar el motivo **antes** de que la persona lo complete. En las
+ * áreas con audiencia solo aparece para quien pertenece a ella (y nunca para un superadmin).
  */
 export function useAreaWriteBlock(
   area: MaintenanceAreaId,
 ): StatefulWindow | null {
-  return findWriteBlockForArea(useContext(MaintenanceContext), area);
+  const windows = useContext(MaintenanceContext);
+  const viewer = useMaintenanceViewer();
+  return findWriteBlockForArea(windows, area, viewer);
 }

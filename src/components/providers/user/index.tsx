@@ -9,7 +9,14 @@ import { createContext } from "react";
  * *resolved* permission set travels with the user rather than being derivable from a role
  * name — client code calls `hasPermission(user, "…")` directly on this object.
  */
-export type CurrentUser = RegisteredUser & PermissionSet;
+export type CurrentUser = RegisteredUser &
+  PermissionSet & {
+    /**
+     * Clave estable del rol (`Role.key`), `null` en el nivel base. Es lo que comparan las
+     * ventanas de mantenimiento con audiencia (milestone 47); `role` es solo el nombre.
+     */
+    roleKey: string | null;
+  };
 
 export const UserContext = createContext<CurrentUser | null>(null);
 
