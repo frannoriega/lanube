@@ -62,7 +62,7 @@ cambia el estado de un milestone** (o se crea uno).
 | 44  | Motivo por sesión                         | done     | un correo por participante sigue igual; v1.2.0               |
 | 45  | Exportar el calendario (ICS)              | done     | v1.3.0; falta probar con Google en un deploy público         |
 | 46  | Notificaciones por WhatsApp               | parked   | el usuario averigua cuenta y costos; plantillas propuestas   |
-| 47  | Pausa de reservas de usuarios             | promoted | área `code` + audiencia en el mantenimiento; reversible      |
+| 47  | Pausa de reservas de usuarios             | done     | v1.4.0; falta recorrerlo en el navegador antes de activarla  |
 
 ## Ideas descartadas (`dropped`)
 

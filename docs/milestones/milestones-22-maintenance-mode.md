@@ -128,6 +128,14 @@ Si dos ventanas frenan el mismo pedido, gana el mensaje de la del **área concre
 solo lectura global («el correo está caído» le sirve más a quien quiere recuperar su contraseña que
 «estamos migrando»).
 
+### Audiencia y `user-reservations` (milestone 47)
+
+Una ventana puede limitarse a una **audiencia** (`audience`, claves de rol o `@none`; vacía = todas
+las personas). Solo la admiten las áreas con `supportsAudience`, que son las de `effect: "code"`
+que conocen quién pide: hoy `user-reservations` (pausar el pedido de reservas nuevas). Un superadmin
+nunca queda afectado por ellas. El diseño, las alternativas y el runbook están en
+[`milestones-47-user-reservations-pause.md`](./milestones-47-user-reservations-pause.md).
+
 ### `event-emails` (decisión del usuario)
 
 Con cualquier modo distinto de `NOTICE`, los tres senders de correo de eventos

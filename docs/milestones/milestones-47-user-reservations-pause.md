@@ -1,6 +1,6 @@
 # Milestone 47 — Pausa de reservas de usuarios (y «audiencia» en el mantenimiento)
 
-**Estado:** promoted (2026-12-20). Diseño acordado con el usuario; falta implementar.
+**Estado:** done (2026-12-20), versión 1.4.0. Implementado en varios commits atómicos; ver «Qué se hizo y en qué difiere del plan».
 
 ## Pedido
 
@@ -28,9 +28,12 @@ El usuario propuso apoyarse en el modo mantenimiento, con dos condiciones:
 - **El mantenimiento no sabe quién pregunta.** Decide por método + ruta. El JWT del middleware trae
   `permissions` e `isSuperadmin`, no el rol; saber el rol en el borde exigiría cambiar el token.
 - **Una cuenta nueva queda con `roleId = null`** (el alta no lo asigna; `NULL` = nivel base,
-  milestone 9). El seed de desarrollo sí asigna la fila `USER`, así que **las cuentas del seed
-  (`u1…u30`) no tienen `roleId` nulo**: para probar, hay que elegir también ese rol en la audiencia o
-  usar una cuenta sin rol.
+  milestone 9). Ojo: la migración `20260924000000_dynamic_roles` pasó a **todas las cuentas
+  anteriores** a la fila `USER` («Usuario») y esa fila sigue existiendo, así que en producción puede
+  haber cuentas con la fila `USER` además de las `NULL`. La audiencia «Cuentas sin rol» (`@none`)
+  solo alcanza a las `NULL`; el seed de desarrollo (`u1…u30`) **ya no usa la fila `USER`** (2026-12-21)
+  y crea esas cuentas sin rol, como el alta. Quien tenga cuentas con la fila `USER` en producción
+  las pasa a «sin rol» (o la tilda también en la audiencia).
 - **Ya existe el patrón que necesitamos:** las áreas `effect: "code"` (hoy `event-emails`) no son
   rutas: el código del servidor consulta la ventana en el punto exacto
   (`areEventEmailsSuspended()`).
@@ -171,3 +174,52 @@ roleKey)` y `isAreaSuspendedFor(windows, area, roleKey)`; `findWriteBlockForArea
   `/user` solo para la audiencia.
 - Migración aplicada sobre una base con ventanas viejas (audiencia vacía = comportamiento anterior).
 - Manual: crear la pausa, probar con una cuenta sin rol y con un admin, finalizarla y reservar.
+
+## Qué se hizo y en qué difiere del plan
+
+Implementado tal como se acordó, con estas diferencias respecto del plan de arriba:
+
+- **No hizo falta tocar el JWT/`session`.** El plan decía que la sesión expondría `roleKey`. Los
+  layouts de `/user` y `/admin` ya resuelven al usuario desde la base (`getPermissionSetForUser`) y
+  lo pasan a `UserProvider`: alcanzó con sumar `roleKey` a `CurrentUser`. Menos superficie, y nada
+  que pueda quedar viejo en una cookie. El aviso en `/auth/*` (anónimo) no necesita saber quién es.
+- **El ingreso (`placement="auth"`) muestra solo las ventanas «de miembros»**, no todas: las
+  comunes ya se avisan ahí con el aviso del formulario que apagan (`AreaMaintenanceNotice`), y
+  mostrarlas dos veces cambiaba lo que ya había.
+- **«Ventana de miembros»** (`isMemberOnlyWindow`): con audiencia, **o** que solo toca áreas que la
+  admiten (una pausa sin audiencia también se esconde de la landing).
+- **Superadmin** resuelto en una sola función pura (`audienceApplies`), por área
+  (`windowHitsArea`): las áreas con audiencia nunca lo afectan; la solo lectura global sigue
+  frenando a todos.
+- **Falla cerrado, de verdad:** `getUserReservationsBlock()` usa `getMaintenanceSnapshot()` (sin la
+  caché de 5 s de `getMaintenanceSnapshotCached()`, que además traga errores) y lanza si no puede
+  leer; `requestUserReservation()` responde 503 con el título de la ventana. Test en
+  `user-actions.test.ts`.
+- **Roles inexistentes:** el esquema solo mira la forma de la audiencia; las rutas
+  (`POST`/`PUT /api/admin/maintenance`) comprueban contra `listRoles()` que cada rol exista
+  (`audienceRoleError`) → 400. Los superadmin no aparecen como opción.
+- **SQL de emergencia:** `maintenance_status()` y `maintenance_start()` se recrean (cambian la firma;
+  `CREATE OR REPLACE` habría dejado una sobrecarga ambigua). `maintenance_start` rechaza una
+  audiencia con áreas que no sean `user-reservations`. Probado contra un Postgres 17 descartable
+  con todas las migraciones: la llamada de 4 argumentos de antes sigue andando.
+- **Calendario de reserva:** `WeekCalendar` recibe `bookingPausedMessage`; con él no abre el
+  formulario (ni arrastrando, ni tocando, ni por teclado) y `CalendarTemplateClient` muestra el
+  texto corto en el encabezado de la tarjeta. **El motivo completo no se repite ahí**: ya lo muestra
+  el aviso de arriba de la página (`MaintenanceBanner placement="management"`); una primera versión
+  lo dibujaba también dentro de la tarjeta y salía dos veces (corregido 2026-12-21). Solo se le
+  ofrece a quien pertenece a la audiencia.
+- **Auditoría:** `audience` se guarda con nombres legibles (rol, «Cuentas sin rol (usuarios)»), no
+  con claves ni `@none` (`SNAPSHOTS.MaintenanceWindow`).
+
+## Verificación (hecha)
+
+- Tests: reglas puras (`evaluate.test.ts`: audiencia, superadmin, modos, estados, dónde se muestra),
+  esquema y atajos (`schemas/maintenance.test.ts`), `requestUserReservation` con la pausa
+  (`reservations/user-actions.test.ts`: 503, orden, quién pregunta, falla cerrado), auditoría.
+  Suite completa, `tsc` y `eslint` sin errores.
+- Migración y funciones SQL contra un Postgres 17 descartable (con y sin audiencia, y el rechazo de
+  una audiencia en un área que no la admite).
+- **No verificado a mano en el navegador** (calendario deshabilitado, banner en `/auth/signin`, el
+  selector de audiencia): conviene recorrerlo una vez con una cuenta sin rol, un admin y un
+  superadmin antes de activar la pausa. Las cuentas del seed (`u1…u30`) no tienen rol (desde
+  2026-12-21; una base ya sembrada se corrige volviendo a correr `npm run db:seed`).

@@ -117,6 +117,14 @@ export const RELEASES = [
       "El sello de la Municipalidad ya no deja espacio vacío debajo en el encabezado, el menú del celular y el pie de página.",
     file: "1.3.2.md",
   },
+  {
+    version: "1.4.0",
+    date: "2026-12-20",
+    title: "Avisos y pausas dirigidos a un grupo de cuentas",
+    summary:
+      "Los avisos de mantenimiento pueden dirigirse solo a ciertos roles o a las cuentas sin rol, y se puede pausar el pedido de reservas nuevas sin tocar lo ya reservado.",
+    file: "1.4.0.md",
+  },
 ] as const satisfies readonly Release[];
 
 /** La versión que corre: la última del registro. */

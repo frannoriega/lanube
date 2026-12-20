@@ -482,15 +482,20 @@
   "480": "server.ts",
   "481": "admin-page-guards.test.ts",
   "482": "📊 Performance",
+  "483": "clients.ts",
   "484": "🎯 User Flow Comparison",
   "485": "unsaved-changes.ts",
   "486": "auth.ts",
   "487": "string.ts",
-  "489": "Milestone 27 — Mis reservas: historial y listado propio",
+  "488": "routes.d.ts",
   "490": "Milestone 36 — Amistades, directorio e invitados a una reserva",
   "491": "Milestone 33 — Eventos en varios espacios / todo el edificio",
   "492": "og-default.mjs",
   "493": "unsaved-changes.ts",
   "494": "page.tsx",
-  "499": "1.3.0.md"
+  "498": "Milestone 46 — Notificaciones por WhatsApp",
+  "499": "1.3.0.md",
+  "501": "serialize.ts",
+  "502": "auth.ts",
+  "505": "1.4.0.md"
 }
