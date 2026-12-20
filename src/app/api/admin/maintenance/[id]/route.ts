@@ -5,6 +5,7 @@ import { beginAudit } from "@/lib/audit/emit";
 import { nowMs } from "@/lib/clock";
 import { windowState } from "@/lib/maintenance/evaluate";
 import {
+  audienceRoleError,
   getMaintenanceWindow,
   toView,
   updateMaintenanceWindow,
@@ -26,6 +27,9 @@ export async function PUT(
       issues: parsed.error.issues,
     });
   }
+
+  const audienceError = await audienceRoleError(parsed.data.audience);
+  if (audienceError) return apiError(audienceError, 400);
 
   try {
     const { id } = await params;

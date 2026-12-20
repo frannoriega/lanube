@@ -39,6 +39,12 @@ export const MAINTENANCE_MODE_DESCRIPTIONS: Record<MaintenanceMode, string> = {
   UNAVAILABLE: "La función deja de andar por completo, también para consultar.",
 };
 
+/**
+ * Valor de audiencia que significa «cuentas sin rol» (`roleId` nulo, el nivel base: lo que son
+ * las personas que se registran). Empieza con `@` para no chocar nunca con la clave de un rol.
+ */
+export const AUDIENCE_NO_ROLE = "@none";
+
 /** Id del área que abarca todo el sitio. */
 export const ALL_AREA = "all";
 
@@ -54,6 +60,13 @@ export type MaintenanceAreaDef = {
   effect: "all" | "paths" | "code";
   /** Prefijos de ruta de la API (`/api/...`) que pertenecen al área. */
   paths: readonly string[];
+  /**
+   * ¿Admite que la ventana se limite a una **audiencia** (`MaintenanceWindow.audience`,
+   * milestone 47)? Solo las áreas que decide el código del servidor, que conoce quién pide:
+   * las de rutas se resuelven en el middleware, que no conoce el rol. Una área con este flag
+   * **nunca afecta a un superadmin**.
+   */
+  supportsAudience?: boolean;
 };
 
 export const MAINTENANCE_AREAS = {
@@ -95,6 +108,14 @@ export const MAINTENANCE_AREAS = {
     effect: "paths",
     paths: ["/api/admin/news"],
   },
+  "user-reservations": {
+    label: "Reservas de usuarios",
+    description:
+      "Pedir reservas nuevas, para quienes pertenecen a la audiencia (si no se elige ninguna, todas las personas salvo superadmin). Se pueden seguir viendo y cancelando las propias; las que ya existen no cambian. Con cualquier modo distinto de «Solo aviso» no se pueden pedir.",
+    effect: "code",
+    paths: [],
+    supportsAudience: true,
+  },
   "event-emails": {
     label: "Correos de eventos a participantes",
     description:
@@ -112,6 +133,13 @@ export const MAINTENANCE_AREA_IDS = Object.keys(
 
 export function isMaintenanceArea(value: string): value is MaintenanceAreaId {
   return Object.hasOwn(MAINTENANCE_AREAS, value);
+}
+
+/** ¿El área admite audiencia? (Un id desconocido, no.) */
+export function areaSupportsAudience(id: string): boolean {
+  if (!isMaintenanceArea(id)) return false;
+  const area: MaintenanceAreaDef = MAINTENANCE_AREAS[id];
+  return area.supportsAudience === true;
 }
 
 /** Etiqueta de un área; cae al id crudo si ya no existe (una ventana vieja). */

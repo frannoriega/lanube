@@ -1,8 +1,10 @@
 import "server-only";
 import { nowMs } from "@/lib/clock";
+import { listRoles } from "@/lib/db/roles";
 import { prisma } from "@/lib/prisma";
 import type { MaintenanceWindow } from "@/generated/prisma/client";
 import type { MaintenanceInput } from "@/lib/schemas/maintenance";
+import { AUDIENCE_NO_ROLE } from "./areas";
 import {
   isAreaSuspended,
   isGlobalReadOnly,
@@ -10,6 +12,7 @@ import {
   type MaintenanceSnapshot,
   type MaintenanceWindowView,
   type StatefulWindow,
+  type Viewer,
 } from "./evaluate";
 
 /**
@@ -26,6 +29,7 @@ export function toView(row: MaintenanceWindow): MaintenanceWindowView {
     reasonMd: row.reasonMd,
     mode: row.mode,
     areas: row.areas,
+    audience: row.audience,
     startsAt: n(row.startsAt),
     endsAt: n(row.endsAt),
     endedAt: n(row.endedAt),
@@ -126,6 +130,7 @@ export async function createMaintenanceWindow(
       reasonMd: input.reasonMd,
       mode: input.mode,
       areas: input.areas,
+      audience: input.audience,
       startsAt: big(input.startsAt),
       endsAt: big(input.endsAt),
     },
@@ -145,6 +150,7 @@ export async function updateMaintenanceWindow(
       reasonMd: input.reasonMd,
       mode: input.mode,
       areas: input.areas,
+      audience: input.audience,
       startsAt: big(input.startsAt),
       endsAt: big(input.endsAt),
       updatedAt: BigInt(nowMs()),
@@ -182,4 +188,43 @@ export async function areEventEmailsSuspended(): Promise<boolean> {
 export async function getGlobalReadOnlyWindow(): Promise<StatefulWindow | null> {
   const { windows } = await getMaintenanceSnapshotCached();
   return isGlobalReadOnly(windows);
+}
+
+/**
+ * ¿Hay una ventana que **frena a esta persona** al pedir una reserva nueva? (área
+ * `user-reservations`, milestone 47). Devuelve la ventana (para mostrar su título) o `null`.
+ *
+ * ⚠️ **Falla cerrado**, a diferencia del resto de este módulo: es una regla de negocio, no un
+ * aviso. Lee la base **sin la caché de unos segundos** y, si no puede leerla, **lanza** (el
+ * pedido de reserva falla) en lugar de dejar reservar. Un superadmin nunca queda afectado
+ * (lo resuelve `audienceApplies`).
+ */
+export async function getUserReservationsBlock(
+  viewer: Viewer,
+): Promise<StatefulWindow | null> {
+  const { windows } = await getMaintenanceSnapshot();
+  return (
+    windows.find(
+      (w) =>
+        w.state === "active" &&
+        isAreaSuspended([w], "user-reservations", viewer),
+    ) ?? null
+  );
+}
+
+/**
+ * Mensaje de error si la audiencia nombra un rol que no existe (`@none` siempre vale), o
+ * `null`. El esquema solo mira la forma; que el rol exista lo sabe la base. Sin esto, un typo
+ * dejaría una ventana que no le aplica a nadie y nadie se enteraría.
+ */
+export async function audienceRoleError(
+  audience: readonly string[],
+): Promise<string | null> {
+  const wanted = audience.filter((a) => a !== AUDIENCE_NO_ROLE);
+  if (wanted.length === 0) return null;
+  const keys = new Set((await listRoles()).map((r) => r.key));
+  const missing = wanted.filter((k) => !keys.has(k));
+  return missing.length
+    ? `No existe el rol de la audiencia: ${missing.join(", ")}`
+    : null;
 }

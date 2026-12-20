@@ -64,6 +64,7 @@ const EMPTY: MaintenanceInput = {
   reasonMd: "",
   mode: "NOTICE",
   areas: [],
+  audience: [],
   startsAt: null,
   endsAt: null,
 };
@@ -145,6 +146,7 @@ export function MaintenanceForm({
     reasonMd: values.reasonMd || "El motivo aparece acá.",
     mode: values.mode,
     areas: values.areas,
+    audience: values.audience,
     startsAt: values.startsAt,
     endsAt: values.endsAt,
     endedAt: null,

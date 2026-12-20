@@ -14,6 +14,7 @@ const readOnly: StatefulWindow = {
   reasonMd: "Motivo",
   mode: "READ_ONLY",
   areas: ["all"],
+  audience: [],
   startsAt: null,
   endsAt: null,
   endedAt: null,

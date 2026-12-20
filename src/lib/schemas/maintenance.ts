@@ -1,6 +1,8 @@
 import z from "zod";
 import {
   ALL_AREA,
+  AUDIENCE_NO_ROLE,
+  areaSupportsAudience,
   MAINTENANCE_MODES,
   MAINTENANCE_AREA_IDS,
 } from "@/lib/maintenance/areas";
@@ -29,6 +31,21 @@ export const maintenanceInputSchema = z
       .refine((areas) => areas.every((a) => KNOWN_AREAS.includes(a)), {
         message: "Hay un área que no existe",
       }),
+    /**
+     * A quién aplica (milestone 47): claves de rol o `@none` (cuentas sin rol). **Vacía =
+     * todas las personas.** Solo las áreas con `supportsAudience` la admiten. Que cada rol
+     * exista lo comprueba la ruta (el esquema no toca la base).
+     */
+    audience: z
+      .array(
+        z.string().regex(/^(@none|[A-Za-z0-9_-]{1,60})$/, {
+          message: "Hay una audiencia que no es válida",
+        }),
+      )
+      .max(50)
+      .refine((a) => new Set(a).size === a.length, {
+        message: "La audiencia tiene un elemento repetido",
+      }),
     /** Nulo = rige desde que se crea. */
     startsAt: z.number().int().nonnegative().nullable(),
     /** Nulo = sin fin previsto: se apaga a mano. */
@@ -41,10 +58,21 @@ export const maintenanceInputSchema = z
       path: ["endsAt"],
     },
   )
+  .refine(
+    (v) => v.audience.length === 0 || v.areas.every(areaSupportsAudience),
+    {
+      message:
+        "La audiencia solo se puede usar con áreas que la admiten (hoy, «Reservas de usuarios»)",
+      path: ["audience"],
+    },
+  )
   .refine((v) => !(v.mode === "UNAVAILABLE" && v.areas.includes(ALL_AREA)), {
     message:
       "«Todo el sitio» solo admite aviso o solo lectura; para apagar funciones elegí áreas puntuales",
     path: ["mode"],
   });
+
+/** El valor de audiencia de «cuentas sin rol» (re-exportado para los formularios). */
+export { AUDIENCE_NO_ROLE };
 
 export type MaintenanceInput = z.infer<typeof maintenanceInputSchema>;

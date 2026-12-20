@@ -5,8 +5,10 @@
  */
 import {
   ALL_AREA,
+  AUDIENCE_NO_ROLE,
   MAINTENANCE_AREAS,
   READ_ONLY_EXEMPT_PREFIXES,
+  areaSupportsAudience,
   isMaintenanceArea,
   type MaintenanceAreaId,
   type MaintenanceMode,
@@ -19,6 +21,11 @@ export type MaintenanceWindowView = {
   reasonMd: string;
   mode: MaintenanceMode;
   areas: string[];
+  /**
+   * A quién aplica (milestone 47): claves de rol o `AUDIENCE_NO_ROLE`. **Vacía = todas las
+   * personas.** Solo la respetan las áreas con `supportsAudience`.
+   */
+  audience: string[];
   startsAt: number | null;
   endsAt: number | null;
   endedAt: number | null;
@@ -106,19 +113,57 @@ export function findBlockingWindow(
 }
 
 /**
+ * Quién mira o pide (milestone 47): lo mínimo para decidir si una ventana con audiencia le
+ * aplica. `roleKey` es la clave de su rol (`null` = cuenta sin rol).
+ */
+export type Viewer = { roleKey: string | null; isSuperadmin: boolean };
+
+/**
+ * ¿Una ventana con esta `audience` le aplica a `viewer`? **Un superadmin nunca queda
+ * afectado** (decisión del usuario, milestone 47), ni con la audiencia vacía ni nombrándolo.
+ * Sin `viewer` (visita anónima) no se puede saber: no aplica. Vacía = todas las demás personas.
+ */
+export function audienceApplies(
+  audience: readonly string[],
+  viewer: Viewer | null,
+): boolean {
+  if (!viewer || viewer.isSuperadmin) return false;
+  if (audience.length === 0) return true;
+  return audience.includes(viewer.roleKey ?? AUDIENCE_NO_ROLE);
+}
+
+/**
+ * ¿La ventana afecta a `viewer` **en esta área**? Las áreas sin audiencia (todas las de rutas
+ * y `event-emails`) afectan a cualquiera, como siempre; las que la admiten se filtran con
+ * {@link audienceApplies}.
+ */
+function windowHitsArea(
+  w: StatefulWindow,
+  areaId: MaintenanceAreaId,
+  viewer: Viewer | null,
+): boolean {
+  if (!w.areas.includes(areaId)) return false;
+  return areaSupportsAudience(areaId)
+    ? audienceApplies(w.audience, viewer)
+    : true;
+}
+
+/**
  * ¿Hay una ventana vigente que impide **escribir** en esta área? Es lo que mira un
  * formulario para deshabilitarse y mostrar el motivo antes de que alguien lo complete. La
- * solo lectura global (`all`) cuenta para las áreas de rutas, no para las `code`.
+ * solo lectura global (`all`) cuenta para las áreas de rutas, no para las `code`. Para un
+ * área con audiencia hace falta `viewer` (quién mira); sin él no hay bloqueo que mostrar.
  */
 export function findWriteBlockForArea(
   windows: readonly StatefulWindow[],
   areaId: MaintenanceAreaId,
+  viewer: Viewer | null = null,
 ): StatefulWindow | null {
   const area = MAINTENANCE_AREAS[areaId];
   const blocking = activeWindows(windows).filter((w) => w.mode !== "NOTICE");
 
   // La ventana propia del área gana sobre la global (mismo criterio que `findBlockingWindow`).
-  const own = blocking.find((w) => w.areas.includes(areaId));
+  const own = blocking.find((w) => windowHitsArea(w, areaId, viewer));
   if (own) return own;
 
   if (area.effect !== "paths") return null;
@@ -133,15 +178,18 @@ export function findWriteBlockForArea(
 
 /**
  * ¿El área está apagada por una ventana con modo distinto de `NOTICE`? Para las áreas
- * `code` (los correos de eventos): `READ_ONLY` y `UNAVAILABLE` significan lo mismo, "no se
- * hace".
+ * `code` (los correos de eventos, las reservas de usuarios): `READ_ONLY` y `UNAVAILABLE`
+ * significan lo mismo, "no se hace". Si el área admite audiencia, `viewer` es **obligatorio**
+ * a propósito: quien llama tiene que decir a quién se lo pregunta (un superadmin siempre da
+ * `false`). Para las demás se ignora.
  */
 export function isAreaSuspended(
   windows: readonly StatefulWindow[],
   areaId: MaintenanceAreaId,
+  viewer?: Viewer | null,
 ): boolean {
   return activeWindows(windows).some(
-    (w) => w.mode !== "NOTICE" && w.areas.includes(areaId),
+    (w) => w.mode !== "NOTICE" && windowHitsArea(w, areaId, viewer ?? null),
   );
 }
 
@@ -154,6 +202,40 @@ export function isGlobalReadOnly(
       (w) => w.mode !== "NOTICE" && w.areas.includes(ALL_AREA),
     ) ?? null
   );
+}
+
+/** Dónde se dibuja el aviso (milestone 47). */
+export type BannerPlacement = "public" | "auth" | "management";
+
+/**
+ * ¿Es una ventana «de miembros»? Es decir, con audiencia, o que solo toca áreas que la
+ * admiten (hoy, la pausa de reservas): no tiene sentido anunciarla a quien visita la landing.
+ */
+export function isMemberOnlyWindow(
+  w: Pick<MaintenanceWindowView, "areas" | "audience">,
+): boolean {
+  return (
+    w.audience.length > 0 ||
+    (w.areas.length > 0 && w.areas.every(areaSupportsAudience))
+  );
+}
+
+/**
+ * Las ventanas que se muestran en un lugar para quien mira. Las comunes, en todos. Las «de
+ * miembros»: nunca en las páginas públicas; en las pantallas de ingreso sí (todavía no se
+ * sabe quién es); y dentro de la app solo para quien pertenece a la audiencia.
+ */
+export function windowsForPlacement(
+  windows: readonly StatefulWindow[],
+  placement: BannerPlacement,
+  viewer: Viewer | null,
+): StatefulWindow[] {
+  return windows.filter((w) => {
+    if (!isMemberOnlyWindow(w)) return true;
+    if (placement === "public") return false;
+    if (placement === "auth") return true;
+    return audienceApplies(w.audience, viewer);
+  });
 }
 
 /** Texto 503 para la persona que chocó con una ventana. Apto para mostrar tal cual. */

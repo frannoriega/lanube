@@ -4,12 +4,15 @@ import {
   findBlockingWindow,
   findWriteBlockForArea,
   isAreaSuspended,
+  audienceApplies,
   isGlobalReadOnly,
+  isMemberOnlyWindow,
   pathMatches,
+  windowsForPlacement,
   windowState,
   type StatefulWindow,
 } from "./evaluate";
-import { MAINTENANCE_AREAS } from "./areas";
+import { AUDIENCE_NO_ROLE, MAINTENANCE_AREAS } from "./areas";
 
 const NOW = 1_000_000;
 
@@ -20,6 +23,7 @@ function win(partial: Partial<StatefulWindow>): StatefulWindow {
     reasonMd: "Motivo",
     mode: "READ_ONLY",
     areas: ["all"],
+    audience: [],
     startsAt: null,
     endsAt: null,
     endedAt: null,
@@ -225,5 +229,129 @@ describe("blockedMessage", () => {
     expect(blockedMessage({ title: "SMTP", mode: "UNAVAILABLE" })).toContain(
       "no está disponible",
     );
+  });
+});
+
+// --- Audiencia (milestone 47) -------------------------------------------------------------
+
+const USER = { roleKey: null, isSuperadmin: false } as const;
+const ADMIN = { roleKey: "ADMIN", isSuperadmin: false } as const;
+const SUPER = { roleKey: "SUPERADMIN", isSuperadmin: true } as const;
+
+describe("audienceApplies", () => {
+  it("vacía = todas las personas, salvo superadmin", () => {
+    expect(audienceApplies([], USER)).toBe(true);
+    expect(audienceApplies([], ADMIN)).toBe(true);
+    expect(audienceApplies([], SUPER)).toBe(false);
+  });
+  it("`@none` son las cuentas sin rol", () => {
+    expect(audienceApplies([AUDIENCE_NO_ROLE], USER)).toBe(true);
+    expect(audienceApplies([AUDIENCE_NO_ROLE], ADMIN)).toBe(false);
+  });
+  it("admite varios roles a la vez", () => {
+    const aud = [AUDIENCE_NO_ROLE, "COMUNICADOR"];
+    expect(audienceApplies(aud, USER)).toBe(true);
+    expect(
+      audienceApplies(aud, { roleKey: "COMUNICADOR", isSuperadmin: false }),
+    ).toBe(true);
+    expect(audienceApplies(aud, ADMIN)).toBe(false);
+  });
+  it("un superadmin nunca queda afectado, ni nombrándolo", () => {
+    expect(audienceApplies(["SUPERADMIN", AUDIENCE_NO_ROLE], SUPER)).toBe(
+      false,
+    );
+  });
+  it("sin saber quién es (anónimo) no aplica", () => {
+    expect(audienceApplies([], null)).toBe(false);
+    expect(audienceApplies([AUDIENCE_NO_ROLE], null)).toBe(false);
+  });
+  it("un rol que ya no existe en la audiencia no afecta a nadie más", () => {
+    expect(audienceApplies(["BORRADO"], USER)).toBe(false);
+  });
+});
+
+describe("reservas de usuarios (área con audiencia)", () => {
+  const pause = (p: Partial<StatefulWindow> = {}) =>
+    win({ areas: ["user-reservations"], audience: [AUDIENCE_NO_ROLE], ...p });
+
+  it("suspende a la audiencia y a nadie más", () => {
+    expect(isAreaSuspended([pause()], "user-reservations", USER)).toBe(true);
+    expect(isAreaSuspended([pause()], "user-reservations", ADMIN)).toBe(false);
+  });
+  it("sin audiencia suspende a todos menos al superadmin", () => {
+    const w = pause({ audience: [] });
+    expect(isAreaSuspended([w], "user-reservations", USER)).toBe(true);
+    expect(isAreaSuspended([w], "user-reservations", ADMIN)).toBe(true);
+    expect(isAreaSuspended([w], "user-reservations", SUPER)).toBe(false);
+  });
+  it("«Solo aviso», una ventana futura o una terminada no suspenden", () => {
+    expect(
+      isAreaSuspended([pause({ mode: "NOTICE" })], "user-reservations", USER),
+    ).toBe(false);
+    expect(
+      isAreaSuspended(
+        [pause({ state: "scheduled" })],
+        "user-reservations",
+        USER,
+      ),
+    ).toBe(false);
+    expect(
+      isAreaSuspended([pause({ state: "ended" })], "user-reservations", USER),
+    ).toBe(false);
+  });
+  it("sin decir quién pregunta no suspende (el servidor siempre lo dice)", () => {
+    expect(isAreaSuspended([pause()], "user-reservations")).toBe(false);
+  });
+  it("la solo lectura global no cambia: sigue afectando a todos", () => {
+    expect(isAreaSuspended([win({})], "event-emails", SUPER)).toBe(false);
+    expect(
+      findWriteBlockForArea([win({})], "reservations", SUPER),
+    ).not.toBeNull();
+  });
+  it("el formulario ve el bloqueo solo si le toca", () => {
+    expect(
+      findWriteBlockForArea([pause()], "user-reservations", USER),
+    ).not.toBeNull();
+    expect(
+      findWriteBlockForArea([pause()], "user-reservations", ADMIN),
+    ).toBeNull();
+    expect(
+      findWriteBlockForArea([pause()], "user-reservations", SUPER),
+    ).toBeNull();
+  });
+});
+
+describe("dónde se muestra una ventana", () => {
+  const common = win({ areas: ["news"], mode: "NOTICE" });
+  const pause = win({
+    areas: ["user-reservations"],
+    audience: [AUDIENCE_NO_ROLE],
+  });
+  const pauseAll = win({ areas: ["user-reservations"], audience: [] });
+  const ids = (ws: StatefulWindow[]) => ws.map((w) => w.areas[0]);
+
+  it("las ventanas «de miembros» se reconocen", () => {
+    expect(isMemberOnlyWindow(pause)).toBe(true);
+    expect(isMemberOnlyWindow(pauseAll)).toBe(true);
+    expect(isMemberOnlyWindow(common)).toBe(false);
+    expect(
+      isMemberOnlyWindow(win({ areas: ["user-reservations", "news"] })),
+    ).toBe(false);
+  });
+  it("la landing y lo público no las muestran", () => {
+    expect(ids(windowsForPlacement([common, pause], "public", null))).toEqual([
+      "news",
+    ]);
+  });
+  it("el ingreso las muestra a cualquiera", () => {
+    expect(windowsForPlacement([common, pause], "auth", null)).toHaveLength(2);
+  });
+  it("dentro de la app, solo a quien pertenece a la audiencia", () => {
+    expect(windowsForPlacement([pause], "management", USER)).toHaveLength(1);
+    expect(windowsForPlacement([pause], "management", ADMIN)).toHaveLength(0);
+    expect(
+      windowsForPlacement([pause, pauseAll], "management", SUPER),
+    ).toHaveLength(0);
+    expect(windowsForPlacement([common], "management", SUPER)).toHaveLength(1);
   });
 });

@@ -33,6 +33,7 @@ export default async function EditMaintenancePage({
           reasonMd: view.reasonMd,
           mode: view.mode,
           areas: view.areas,
+          audience: view.audience,
           startsAt: view.startsAt,
           endsAt: view.endsAt,
         }}

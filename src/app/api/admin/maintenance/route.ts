@@ -3,6 +3,7 @@ import { apiError, apiServerError, apiSuccess } from "@/lib/api/response";
 import { AUDIT_ACTIONS } from "@/lib/audit/actions";
 import { beginAudit } from "@/lib/audit/emit";
 import {
+  audienceRoleError,
   createMaintenanceWindow,
   listMaintenanceWindows,
   toView,
@@ -31,6 +32,9 @@ export async function POST(request: NextRequest) {
       issues: parsed.error.issues,
     });
   }
+
+  const audienceError = await audienceRoleError(parsed.data.audience);
+  if (audienceError) return apiError(audienceError, 400);
 
   try {
     const audit = await beginAudit("MaintenanceWindow", null);
