@@ -7,8 +7,9 @@ import {
   WEEKDAY_SHORT_LABELS,
 } from "@/lib/constants/events";
 import { weekdaysFromRrule } from "@/lib/db/events";
-import { resolveRoleNames } from "@/lib/db/roles";
+import { listRoles, resolveRoleNames } from "@/lib/db/roles";
 import { getSpaceFaqs } from "@/lib/db/spaces";
+import { describeAudience } from "@/lib/maintenance/evaluate";
 import { parseFormSchema } from "@/lib/events/form-engine";
 import type { FormNode } from "@/lib/events/form-schema";
 import type { AuditEntityType } from "./registry";
@@ -163,8 +164,19 @@ export const SNAPSHOTS: Partial<Record<AuditEntityType, SnapshotLoader>> = {
 
   SiteConfig: (id) => prisma.siteConfig.findUnique({ where: { id } }),
 
-  MaintenanceWindow: (id) =>
-    prisma.maintenanceWindow.findUnique({ where: { id } }),
+  // La audiencia se guarda con nombres legibles (rol, no clave; «Cuentas sin rol» en vez de
+  // `@none`): la auditoría no puede quedar con identificadores sueltos.
+  MaintenanceWindow: async (id) => {
+    const row = await prisma.maintenanceWindow.findUnique({ where: { id } });
+    if (!row) return null;
+    const names = new Map((await listRoles()).map((r) => [r.key, r.name]));
+    return {
+      ...row,
+      audience: row.audience.map((a) =>
+        describeAudience([a], (k) => names.get(k) ?? null),
+      ),
+    };
+  },
 };
 
 /** La foto de un registro, o `null` si no existe (o la entidad no tiene foto). */

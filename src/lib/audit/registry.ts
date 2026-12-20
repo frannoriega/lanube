@@ -330,6 +330,8 @@ export const AUDIT_ENTITIES = {
           ]),
         ),
       ),
+      // Los elementos ya se guardan legibles (nombres de rol, no claves): ver `SNAPSHOTS`.
+      audience: setOf("Audiencia"),
       startsAt: dateTime("Desde"),
       endsAt: dateTime("Hasta"),
       endedAt: dateTime("Finalizado"),
