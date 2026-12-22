@@ -1,16 +1,16 @@
-# Graph Report - lanube  (2026-12-21)
+# Graph Report - lanube  (2026-12-22)
 
 ## Corpus Check
-- 1028 files · ~1,646,924 words
+- 1029 files · ~1,647,260 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 6246 nodes · 15864 edges · 499 communities (307 shown, 192 thin omitted)
+- 6255 nodes · 15872 edges · 493 communities (300 shown, 193 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 200 edges (avg confidence: 0.77)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e9e96102`
+- Built from commit: `f826f204`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -423,7 +423,6 @@
 - [[_COMMUNITY_policies.ts|policies.ts]]
 - [[_COMMUNITY_index.tsx|index.tsx]]
 - [[_COMMUNITY_Parte 5 — Segunda pasada (2026-09-25)|Parte 5 — Segunda pasada (2026-09-25)]]
-- [[_COMMUNITY_middleware.ts|middleware.ts]]
 - [[_COMMUNITY_🎯 User Flow Comparison|🎯 User Flow Comparison]]
 - [[_COMMUNITY_Use case book a recurring space, then skip one week|Use case: book a recurring space, then skip one week]]
 - [[_COMMUNITY_🚀 How to Use|🚀 How to Use]]
@@ -435,7 +434,6 @@
 - [[_COMMUNITY_task-12-brief|task-12-brief.md]]
 - [[_COMMUNITY_Examples|Examples]]
 - [[_COMMUNITY_task-2-brief|task-2-brief.md]]
-- [[_COMMUNITY_evaluate.ts|evaluate.ts]]
 - [[_COMMUNITY_page.tsx|page.tsx]]
 - [[_COMMUNITY_🎯 Benefits|🎯 Benefits]]
 - [[_COMMUNITY_task-3-brief|task-3-brief.md]]
@@ -457,7 +455,6 @@
 - [[_COMMUNITY_🎨 Visual Design Updates|🎨 Visual Design Updates]]
 - [[_COMMUNITY_serialize.ts|serialize.ts]]
 - [[_COMMUNITY_maintenance.ts|maintenance.ts]]
-- [[_COMMUNITY_areas.ts|areas.ts]]
 - [[_COMMUNITY_📦 Bundle Size Impact|📦 Bundle Size Impact]]
 - [[_COMMUNITY_snapshots.ts|snapshots.ts]]
 - [[_COMMUNITY_🚀 Performance Considerations|🚀 Performance Considerations]]
@@ -473,7 +470,6 @@
 - [[_COMMUNITY_📊 Performance|📊 Performance]]
 - [[_COMMUNITY_🔄 Migration Path|🔄 Migration Path]]
 - [[_COMMUNITY_🧪 Testing Implications|🧪 Testing Implications]]
-- [[_COMMUNITY_columns.tsx|columns.tsx]]
 - [[_COMMUNITY_🔧 How to Add New Resource Type|🔧 How to Add New Resource Type]]
 - [[_COMMUNITY_page.tsx|page.tsx]]
 - [[_COMMUNITY_🎨 Consistent User Experience|🎨 Consistent User Experience]]
@@ -499,8 +495,6 @@
 - [[_COMMUNITY_page.tsx|page.tsx]]
 - [[_COMMUNITY_Milestone 46 — Notificaciones por WhatsApp|Milestone 46 — Notificaciones por WhatsApp]]
 - [[_COMMUNITY_1.3.0|1.3.0.md]]
-- [[_COMMUNITY_serialize.ts|serialize.ts]]
-- [[_COMMUNITY_auth.ts|auth.ts]]
 - [[_COMMUNITY_1.4.0|1.4.0.md]]
 
 ## God Nodes (most connected - your core abstractions)
@@ -518,56 +512,56 @@
 ## Surprising Connections (you probably didn't know these)
 - `collectUploadedFiles()` --calls--> `walk()`  [INFERRED]
   src/lib/events/form-files.ts → scripts/release-manifest.mjs
+- `findFileNode()` --calls--> `walk()`  [INFERRED]
+  src/lib/events/form-files.ts → scripts/release-manifest.mjs
 - `mapUploadedFiles()` --calls--> `walk()`  [INFERRED]
   src/lib/events/form-files.ts → scripts/release-manifest.mjs
 - `stripInlineMarks()` --calls--> `walk()`  [INFERRED]
   src/lib/events/inline-format.ts → scripts/release-manifest.mjs
-- `generateReportExport()` --references--> `jszip`  [EXTRACTED]
-  src/lib/reports/export/server.ts → package.json
-- `ResponsiveDialog()` --references--> `react`  [EXTRACTED]
-  src/components/molecules/responsive-dialog.tsx → package.json
+- `ReservationCard()` --references--> `react`  [EXTRACTED]
+  src/components/organisms/admin/reservation-card.tsx → package.json
 
 ## Import Cycles
 - 3-file cycle: `src/lib/db/events.ts -> src/lib/email/event-occurrence-update.ts -> src/lib/db/participants.ts -> src/lib/db/events.ts`
 - 4-file cycle: `src/lib/db/events.ts -> src/lib/email/event-occurrence-update.ts -> src/lib/email/edit-link.ts -> src/lib/db/participants.ts -> src/lib/db/events.ts`
 
-## Communities (499 total, 192 thin omitted)
+## Communities (493 total, 193 thin omitted)
 
 ### Community 0 - "Admin Pages & Check-In"
-Cohesion: 0.09
-Nodes (47): actorSizeLabelForBucket(), AdminServiceDayTimeline(), AdminServiceTimelineLegend(), assignTracks(), blockVisualClass(), ClippedItem, heatmapCellClass(), labelCellClass() (+39 more)
+Cohesion: 0.14
+Nodes (31): actorSizeLabelForBucket(), AdminServiceDayTimeline(), assignTracks(), blockVisualClass(), ClippedItem, heatmapCellClass(), labelCellClass(), registeredUserBucketKey() (+23 more)
 
 ### Community 1 - "Admin API Routes & Export"
 Cohesion: 0.03
 Nodes (65): dependencies, @auth/prisma-adapter, bcryptjs, class-variance-authority, clsx, cmdk, cn, date-fns (+57 more)
 
 ### Community 2 - "Node.js Dependencies"
-Cohesion: 0.13
-Nodes (20): isOnLedgerGrid(), BusyBlock, ceilToGrid(), computeFreeWindows(), DayAvailability, FreeWindow, bookingHorizonDaysFor(), bookingHorizonEndMs() (+12 more)
+Cohesion: 0.21
+Nodes (17): EditClosedDayPage(), ClosedDayImpact(), addDaysToDateKey(), adminForwardWindowRange(), currentPeriodsInAdminTz(), enumerateDateKeysInclusive(), isValidDateKey(), mondayOfDateKey() (+9 more)
 
 ### Community 3 - "Forms & Notification Layer"
-Cohesion: 0.14
-Nodes (26): POST(), PUT(), GET(), EditMaintenancePage(), NewMaintenancePage(), MaintenancePage(), AudienceRoleOption, MaintenanceWindowView (+18 more)
+Cohesion: 0.16
+Nodes (29): POST(), PUT(), GET(), MaintainRow, EditMaintenancePage(), MaintenancePage(), ManagementGroupLayout(), ServerTimeProvider() (+21 more)
 
 ### Community 4 - "Admin Dashboard & Reports"
-Cohesion: 0.08
-Nodes (28): DELETE(), PUT(), GET(), POST(), DEFAULT_SITE_CONFIG, createResource(), deleteResource(), listResources() (+20 more)
+Cohesion: 0.13
+Nodes (17): GET(), PUT(), DEFAULT_SITE_CONFIG, getSiteConfig, updateSiteConfig(), emojiListSchema, monthDaySchema, ReservationTypeInput (+9 more)
 
 ### Community 5 - "Resource Reservation API"
-Cohesion: 0.08
-Nodes (46): GET(), handle(), OPTIONS(), unauthorized(), OPTIONS(), OPTIONS(), POST(), OPTIONS() (+38 more)
+Cohesion: 0.07
+Nodes (50): handle(), OPTIONS(), unauthorized(), OPTIONS(), OPTIONS(), POST(), OPTIONS(), POST() (+42 more)
 
 ### Community 6 - "Build & Dev Tooling"
 Cohesion: 0.06
 Nodes (36): 10. Navigation, 11. Audit trail, 12. Notification system, 13. Mobile layout & form conventions (milestone 14), 14. Account settings, protected profile fields & passkeys (milestone 17), 15. Policies & mandatory acceptance (milestone 19), 16. MCP connector & OAuth server (milestone 20), 17. Maintenance mode (milestone 22) (+28 more)
 
 ### Community 7 - "Authentication Pages"
-Cohesion: 0.08
-Nodes (51): GET(), parseTimestamp(), NewClosedDayPage(), AdminReportsPage(), formatDateKey(), formatMs(), getComparisonRange(), getWindowRange() (+43 more)
+Cohesion: 0.21
+Nodes (16): GET(), parseTimestamp(), AdminReportsPage(), formatDateKey(), formatMs(), getComparisonRange(), getWindowRange(), nowInAdminTz() (+8 more)
 
 ### Community 8 - "CRUD API Endpoints"
-Cohesion: 0.13
-Nodes (36): EventReportPage(), EventReportView(), SPOT_HOLDING_STATUSES, approvedPeople(), attendancePct(), CheckInRowDb, effectiveCapacity(), EventReport (+28 more)
+Cohesion: 0.14
+Nodes (34): EventReportPage(), approvedPeople(), attendancePct(), CheckInRowDb, effectiveCapacity(), EventReport, EventReportRow, EventRow (+26 more)
 
 ### Community 9 - "Admin Event & User Management"
 Cohesion: 0.05
@@ -575,7 +569,7 @@ Nodes (41): 1. **Duplicate State Management**, 2. **Weekend Detection Bug**, 3. 
 
 ### Community 10 - "Events System"
 Cohesion: 0.09
-Nodes (23): AdminCalendarPage(), Layout(), EventCheckInPage(), InviteesPage(), NewEventPage(), Layout(), Layout(), NewNewsPage() (+15 more)
+Nodes (23): Layout(), EventCheckInPage(), InviteesPage(), NewEventPage(), Layout(), Layout(), NewMaintenancePage(), NewNewsPage() (+15 more)
 
 ### Community 11 - "Public Events Pages"
 Cohesion: 0.05
@@ -591,35 +585,35 @@ Nodes (36): C3 — las recurrentes cuentan por ocurrencia, Correcciones (2026-10
 
 ### Community 14 - "Admin Service Timeline"
 Cohesion: 0.12
-Nodes (24): ActivityCalendar(), DayCounts(), Layer, LAYERS, Legend(), MonthGrid(), OCCUPANCY_CLASSES, Scope (+16 more)
+Nodes (31): format(), accentClass(), BuildingDetails(), DayColumn(), DayCounts(), hm(), ItemChip(), itemClasses() (+23 more)
 
 ### Community 15 - "Event Sessions & Form"
 Cohesion: 0.09
 Nodes (29): REORDER_AUTO_SCROLL, REORDER_MODIFIERS, REORDER_SCREEN_READER_INSTRUCTIONS, reorderAnnouncements(), ReorderItem, ReorderList(), SortableRow(), useReorderSensors() (+21 more)
 
 ### Community 16 - "User Settings & Theming"
-Cohesion: 0.22
-Nodes (14): GET(), collectUploadedFiles(), CONTENT_TYPE_BY_EXTENSION, contentTypeForName(), INLINE_SAFE_TYPES, isInlineSafe(), mapUploadedFiles(), isUploadedFile() (+6 more)
+Cohesion: 0.12
+Nodes (25): GET(), POST(), POST(), extensionAllowed(), fileExtension(), collectUploadedFiles(), CONTENT_TYPE_BY_EXTENSION, contentTypeForName() (+17 more)
 
 ### Community 18 - "Prisma & Email Infrastructure"
 Cohesion: 0.05
-Nodes (83): PAGE_SIZE_OPTIONS, UsersResponse, signUpSchema, MarkdownMark(), CopyField(), CopyFieldProps, FormJumpIndex(), FormPageLayout() (+75 more)
+Nodes (94): SignInScreen(), FormJumpIndex(), FormPageLayout(), FormSection(), COVER_IMAGE_RECOMMENDED, CoverImageHint(), ImageUpload(), ImageUploadProps (+86 more)
 
 ### Community 19 - "UI Card & Drawer Components"
 Cohesion: 0.09
-Nodes (41): EventFormProps, EventSessions(), applySessionActions(), assertEventOccurrencesFree(), assertRescheduleFree(), createEvent(), deleteEventReservations(), EventCapacityWarning (+33 more)
+Nodes (33): EditEventPage(), ParticipantsPage(), assertEventOccurrencesFree(), assertRescheduleFree(), createEvent(), deleteEventReservations(), EventCapacityWarning, EventEditDropWarning (+25 more)
 
 ### Community 20 - "Reservation Availability Logic"
-Cohesion: 0.15
-Nodes (19): EMPTY_SNAPSHOT, MaintenanceSnapshot, AREA_PATH_PREFIXES, Cached, createSnapshotLoader(), loaders, loadSnapshotFor(), maintenanceBlock() (+11 more)
+Cohesion: 0.19
+Nodes (15): first(), metadata, OAuthAuthorizePage(), SearchParams, loadSnapshotFor(), probeOrigin(), SCOPE_DESCRIPTIONS, publicOrigin() (+7 more)
 
 ### Community 21 - "Incident Management"
 Cohesion: 0.03
-Nodes (75): adminUsersBaseColumns, AdminUsersColumnsOptions, buildAdminUsersColumns(), DataTableColumnHeaderProps, formatDate(), formatPolicyVersion(), PolicyStatusCell(), resolveRoleLabel() (+67 more)
+Nodes (101): IncidentsPage(), metadata, SpaceSection(), SpacesPage(), Github(), Instagram(), WhatsApp(), LogoMunicipio() (+93 more)
 
 ### Community 22 - "File Storage & Upload"
-Cohesion: 0.14
-Nodes (16): @vercel/blob, GET(), IMAGE_TYPES, LocalStorage, MIME_BY_EXT, buildStorageKey(), isCanonicalKey(), PrivateFetchResult (+8 more)
+Cohesion: 0.13
+Nodes (17): @vercel/blob, GET(), IMAGE_TYPES, LocalStorage, MIME_BY_EXT, buildStorageKey(), isCanonicalKey(), participantUploadsPrefix() (+9 more)
 
 ### Community 23 - "Form Submission & Date Picker"
 Cohesion: 0.06
@@ -650,24 +644,24 @@ Cohesion: 0.06
 Nodes (30): After (Efficient), Before (Inefficient), Benefits Scale with Data, 📝 Code Quality, 🚀 Database Execution, Function Added, 🔧 Implementation, In API Endpoints (+22 more)
 
 ### Community 30 - "Social Media Links"
-Cohesion: 0.08
-Nodes (36): BuilderChild, builderFieldSchema, builderFieldToNode(), builderSchema, BuilderValues, childSchema, editorToConstraints(), editorToInputNode() (+28 more)
+Cohesion: 0.07
+Nodes (35): BuilderChild, builderFieldSchema, builderFieldToNode(), builderSchema, BuilderValues, childSchema, editorToConstraints(), editorToInputNode() (+27 more)
 
 ### Community 31 - "Database Seeding"
-Cohesion: 0.16
-Nodes (27): BookingForm(), BookingFormValues, TIME_OPTIONS, daysWithinHorizon(), DISPLAY_HOURS, firstBookableDayIndex(), firstBookableMinutes(), firstBookableWeekStart() (+19 more)
+Cohesion: 0.17
+Nodes (26): BookingForm(), BookingFormValues, TIME_OPTIONS, daysWithinHorizon(), DISPLAY_HOURS, firstBookableDayIndex(), firstBookableMinutes(), firstBookableWeekStart() (+18 more)
 
 ### Community 32 - "Resource & Form Pickers"
 Cohesion: 0.06
 Nodes (30): Added Fetch Logic, Added Internal State, After (Fixed Architecture), After (Meeting Room - 115 lines), Before (Broken Architecture), Before (Meeting Room Example - 150 lines), 📊 Behavior Comparison, ✅ Benefits Summary (+22 more)
 
 ### Community 33 - "Week Calendar Component"
-Cohesion: 0.13
-Nodes (24): displayDateTime(), isoDateTime(), lastDayOfMonth(), pad(), wallClock(), CellValue, ChartSpec, ColumnKind (+16 more)
+Cohesion: 0.16
+Nodes (18): CellValue, ChartSpec, ColumnKind, ExportDocument, ExportFact, ExportSheet, ExportTable, PlacedChart (+10 more)
 
 ### Community 34 - "admin-reservation-detail-sheet.tsx"
-Cohesion: 0.06
-Nodes (54): GET(), DELETE(), PUT(), roleUpdateSchema, GET(), roleInputSchema, PATCH(), roleUpdateSchema (+46 more)
+Cohesion: 0.17
+Nodes (20): row(), CacheEntry, createRole(), deleteRole(), deriveKey(), getRoleById(), getRoleByKey(), invalidateRoleCache() (+12 more)
 
 ### Community 36 - "Markdown Editing & Display"
 Cohesion: 0.26
@@ -678,8 +672,8 @@ Cohesion: 0.06
 Nodes (30): 🌍 **Características Regionales**, **Comandos de Despliegue**, **Dashboard de Admin**, **Dashboard de Usuario**, **Datos de Semilla**, **Documentación**, **Estados de Incidentes**, **Estados de Reservas** (+22 more)
 
 ### Community 38 - "API Route Handlers"
-Cohesion: 0.06
-Nodes (48): SignUpPage(), AccountSettingsPage(), IdentitySettingsPage(), ProfileSettingsPage(), StatusTone, SpaceOption, ChangeRequestDialog(), COPY (+40 more)
+Cohesion: 0.04
+Nodes (87): AdminCheckInPage(), AdminDashboard(), ALL_SPACES_OPTION, ReservationsPageContent(), MagicLinkPage(), BannedPage(), AccountSettingsPage(), HistoryItem() (+79 more)
 
 ### Community 39 - "Form Template Builder"
 Cohesion: 0.09
@@ -690,16 +684,16 @@ Cohesion: 0.07
 Nodes (29): 1. Simplicity, 2. Performance, 3. Maintainability, 4. Flexibility, API Endpoints, API Endpoints, ✨ Benefits, 📝 Code Quality (+21 more)
 
 ### Community 41 - "layout.tsx"
-Cohesion: 0.06
-Nodes (49): DashboardStats, getDashboardStatsByEmail(), getDashboardStatsByUserId(), toHours(), approvedOccurrenceTotals(), OccurrenceOwner, cancelReservation(), createReservation() (+41 more)
+Cohesion: 0.05
+Nodes (53): DashboardStats, getDashboardStatsByEmail(), getDashboardStatsByUserId(), toHours(), approvedOccurrenceTotals(), OccurrenceOwner, cancelReservation(), createReservationException() (+45 more)
 
 ### Community 42 - "Check-In API Routes"
 Cohesion: 0.08
 Nodes (23): 1. Grafo de rutas calientes (lo pedido), 2. Candidatos a atajo (la conclusión accionable), 3. Embudos (dónde se pierde la gente), 4. Señales de fricción, 5. Contexto de uso, Acceso, Almacenamiento, Capa 1 — Navegación: recolección (+15 more)
 
 ### Community 43 - "Navigation Header"
-Cohesion: 0.07
-Nodes (30): PublicFormProps, DesiredMember, MemberSyncInput, MemberSyncResult, PublicFormView, exportColumns(), schema, constraintsSchema (+22 more)
+Cohesion: 0.28
+Nodes (8): PublicFormProps, DesiredMember, desiredMembers(), MemberSyncInput, MemberSyncResult, syncRegistrationMembers(), PublicFormView, FormSchema
 
 ### Community 45 - "page.tsx"
 Cohesion: 0.11
@@ -718,12 +712,12 @@ Cohesion: 0.17
 Nodes (11): 1.1 Preparación, 1.2 Base de datos, 1.3 Archivos, 1.4 Verificación de la aplicación, Decisión: `NEXTAUTH_SECRET`, Fase 1: Prueba, Fase 2: Conmutación, Fase 3: Reversión (+3 more)
 
 ### Community 50 - "Cron Jobs"
-Cohesion: 0.08
-Nodes (29): dateToKey(), keyToDate(), RescheduleDialog(), toHHmm(), conditionSchema, dateKeyTimeToMs(), endTimeToMs(), EventRecipe (+21 more)
+Cohesion: 0.09
+Nodes (20): conditionSchema, dayFmt, dateKeySchema, EditLinkRequestInput, editLinkRequestSchema, EventFormBindingInput, eventFormBindingSchema, EventInput (+12 more)
 
 ### Community 51 - "App Layout & Fonts"
-Cohesion: 0.10
-Nodes (25): SignInScreen(), AreaMaintenanceNotice(), EditLinkRequestForm(), AcceptPoliciesForm(), allPoliciesChecked(), PolicyCheckboxes(), PolicyToAccept, AssistantsSection() (+17 more)
+Cohesion: 0.08
+Nodes (31): SignUpPage(), MarkdownMark(), MarkdownEditorProps, ReviewDialog(), StatusFilter, ChangeRequestDialog(), COPY, dialogSchema() (+23 more)
 
 ### Community 53 - "Vercel Configuration"
 Cohesion: 0.07
@@ -739,7 +733,7 @@ Nodes (4): compat, __dirname, eslintConfig, __filename
 
 ### Community 59 - "Privacy Policy & Legal"
 Cohesion: 0.12
-Nodes (26): EVENT_PARTS, EventPart, PERIOD_SECTIONS, PeriodSection, CsvFile, csvValue(), documentToCsv(), line() (+18 more)
+Nodes (27): EVENT_PARTS, EventPart, PERIOD_SECTIONS, PeriodSection, CsvFile, csvValue(), documentToCsv(), line() (+19 more)
 
 ### Community 60 - "Next.js Configuration"
 Cohesion: 0.33
@@ -750,8 +744,8 @@ Cohesion: 0.67
 Nodes (3): libfaketime Docker Integration — simulate wall clock for date-sensitive tests, Docker Compose Timemock Overlay (libfaketime for postgres/app/migrate), Docker Compose Stack (postgres, app, migrate, mailpit)
 
 ### Community 62 - "App Entrypoint Script"
-Cohesion: 0.11
-Nodes (32): registrationFeedIcs(), listLinkableRegistrations(), editLinkFootnoteHtml(), editLinkUrl(), emailBaseUrl(), freshEditLinkUrl(), escapeHtml(), approvedHtml() (+24 more)
+Cohesion: 0.12
+Nodes (31): issueEditToken(), listLinkableRegistrations(), editLinkFootnoteHtml(), editLinkUrl(), emailBaseUrl(), freshEditLinkUrl(), escapeHtml(), approvedHtml() (+23 more)
 
 ### Community 63 - "Migrate Entrypoint Script"
 Cohesion: 0.07
@@ -766,8 +760,8 @@ Cohesion: 0.08
 Nodes (25): Additional Resources, Approve a Reservation, Best Practices, Cancel a Reservation, Database Functions, Delete a Reservation, Delete a Reservation Exception, DELETE Operations (+17 more)
 
 ### Community 71 - "Spaces Constants"
-Cohesion: 0.13
-Nodes (27): GET(), GET(), SpacePage(), feedRateLimited(), icsResponse(), notFound(), signatureFromFile(), buildIcs() (+19 more)
+Cohesion: 0.16
+Nodes (24): GET(), GET(), feedRateLimited(), icsResponse(), signatureFromFile(), buildIcs(), escapeIcsText(), foldIcsLine() (+16 more)
 
 ### Community 102 - "✅ **Traducción Completada**"
 Cohesion: 0.08
@@ -790,20 +784,20 @@ Cohesion: 0.09
 Nodes (22): 1. Registro de políticas (código), 2. Páginas públicas, 3. Qué tiene que aceptar un usuario (la regla, pura y testeada), 4. Modelo de datos, 5. Alta: aceptar en el registro (c), 6. El gate: "Las políticas cambiaron" (d), 7. Visibilidad, 8. Despliegue de este milestone (usuarios existentes) (+14 more)
 
 ### Community 107 - "Spaces & Resources Redesign"
-Cohesion: 0.17
-Nodes (19): addSchema, DELETE(), GET(), Params, POST(), removeSchema, bodySchema, POST() (+11 more)
+Cohesion: 0.14
+Nodes (29): EventFormProps, dateToKey(), EventSessions(), hhmmFmt, keyToDate(), RescheduleDialog(), toHHmm(), applySessionActions() (+21 more)
 
 ### Community 108 - "5. Components"
-Cohesion: 0.11
-Nodes (18): metadata, SpaceIconPanel(), SpaceSection(), SpacesPage(), components, componentsWithIds, Markdown(), READING_CLASSES (+10 more)
+Cohesion: 0.18
+Nodes (21): getUnavailableSlots(), getUserNextReservations(), listReservationTypes(), BusyBlock, ceilToGrid(), computeFreeWindows(), DayAvailability, FreeWindow (+13 more)
 
 ### Community 109 - "Fix para JWT vs Database Sessions en Middleware"
 Cohesion: 0.09
 Nodes (21): **1. Cambio a JWT Strategy**, **1. Inconsistencia JWT vs Database Sessions**, **1. Login con Google**, **2. Asignación de Rol**, **2. Middleware Compatible con JWT**, **2. Prisma en Edge Runtime**, **3. Callbacks Actualizados para JWT**, **3. Middleware Protection** (+13 more)
 
 ### Community 110 - "📁 Model Files"
-Cohesion: 0.10
-Nodes (47): FormsPage(), closureWindowLabel(), formatMinutes(), getUpcomingClosures(), listFormTemplatesPage(), getUserNextReservations(), getSpaceById(), McpTokenInfo (+39 more)
+Cohesion: 0.14
+Nodes (30): FormsPage(), getUpcomingClosures(), listFormTemplatesPage(), listProfileChangeRequestsForAdmin(), buildMcpServer(), describeNodes(), eventSchedule(), iso() (+22 more)
 
 ### Community 111 - "Análisis de Estrategia de Sesiones: JWT vs Database"
 Cohesion: 0.09
@@ -826,24 +820,24 @@ Cohesion: 0.05
 Nodes (37): 1. Forma general, 2. Modelo de datos, 3. Scopes y herramientas, 4. Guard del endpoint MCP, 5. Prerrequisito: reglas de reserva como dominio, 6. Consentimiento y gestión por el usuario, 7. Seguridad — lista de chequeo, Contexto encontrado (+29 more)
 
 ### Community 116 - "api.ts"
-Cohesion: 0.14
-Nodes (22): EventCover(), EventMeta(), EventMetaProps, FORMATS, LocalDate(), LocalDateFormat, LocalDateRange(), LocalDateTime() (+14 more)
+Cohesion: 0.09
+Nodes (33): EventsPage(), EventsSearchParams, viewTabClass(), EventCover(), EventMeta(), EventMetaProps, FORMATS, LocalDate() (+25 more)
 
 ### Community 117 - "Meeting Room Feature - Google Calendar Style"
-Cohesion: 0.25
-Nodes (18): jszip, addRelationship(), AFTER_DRAWING, anchorXml(), catRef(), chartXml(), columnLetter(), escapeXml() (+10 more)
+Cohesion: 0.23
+Nodes (19): jszip, generateReportExport(), addRelationship(), AFTER_DRAWING, anchorXml(), catRef(), chartXml(), columnLetter() (+11 more)
 
 ### Community 118 - "index.tsx"
 Cohesion: 0.11
 Nodes (21): AnimatedIsologo(), CENTER, CONNECTORS, connectorVariants(), done, DRAW, flashVariants, flightPath() (+13 more)
 
 ### Community 119 - "Política de Privacidad de La Nube"
-Cohesion: 0.10
-Nodes (30): metadata, NoticiasIndexPage(), NoticiasSearchParams, resultCountLabel(), authorInitials(), generateMetadata(), NoticiaDetailPage(), NoticiaParams (+22 more)
+Cohesion: 0.09
+Nodes (36): CLOSED_MESSAGES, generateMetadata(), getPublicForm, PublicFormPage(), generateMetadata(), metadata, NoticiasIndexPage(), NoticiasSearchParams (+28 more)
 
 ### Community 120 - "⚠️ Restart Dev Server Required"
-Cohesion: 0.09
-Nodes (47): POST(), POST(), firstZodMessage(), POST(), firstZodMessage(), PATCH(), POST(), GET() (+39 more)
+Cohesion: 0.06
+Nodes (65): POST(), POST(), firstZodMessage(), POST(), firstZodMessage(), PATCH(), POST(), POST() (+57 more)
 
 ### Community 121 - "Datos de Muestra Creados"
 Cohesion: 0.10
@@ -878,16 +872,16 @@ Cohesion: 0.12
 Nodes (15): 1. Configuración en secciones, 2. Cambios de DNI / motivo con aprobación, 3. Passkeys, Contexto encontrado, Códigos de recuperación, Migración, Milestone 17 — Configuración de la cuenta: secciones, cambios de datos con aprobación y passkeys, No hecho en la primera pasada (y por qué) (+7 more)
 
 ### Community 129 - "New Files"
-Cohesion: 0.16
-Nodes (20): Home(), metadata, ClosingCta(), buildParticles(), EmojiShower(), Particle, rand(), getPublicLandingThemes (+12 more)
+Cohesion: 0.09
+Nodes (34): metadata, roboto, robotoMono, RootLayout(), Home(), metadata, robots(), HIDDEN_PREFIXES (+26 more)
 
 ### Community 130 - "Task 1 Report: Prisma schema + migration"
 Cohesion: 0.12
 Nodes (15): File Map, Global Constraints, Spaces & Resources Redesign Implementation Plan, Task 10: Admin components, Task 11: Landing spaces section, Task 12: Types + test cleanup + delete `services.ts`, Task 1: Prisma schema + migration, Task 2: Seed update (+7 more)
 
 ### Community 131 - "Task 6 Report: DB layer — `src/lib/db/resourceCalendar.ts`"
-Cohesion: 0.11
-Nodes (29): metadata, VERSION_PARTS, Breakout(), Container(), LogoCard(), Marquee(), MarqueeDirection, MarqueeProps (+21 more)
+Cohesion: 0.10
+Nodes (31): ChangelogPage(), metadata, VERSION_PARTS, Breakout(), Container(), LogoCard(), Marquee(), MarqueeDirection (+23 more)
 
 ### Community 132 - "CALENDAR_COMPONENT_REFACTOR.md"
 Cohesion: 0.13
@@ -907,7 +901,7 @@ Nodes (19): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModu
 
 ### Community 136 - "✨ Key Features"
 Cohesion: 0.06
-Nodes (92): GET(), GET(), DELETE(), POST(), POST(), POST(), POST(), GET() (+84 more)
+Nodes (93): GET(), GET(), DELETE(), POST(), POST(), POST(), POST(), GET() (+85 more)
 
 ### Community 137 - "🆕 New Features"
 Cohesion: 0.14
@@ -926,16 +920,16 @@ Cohesion: 0.12
 Nodes (15): ClosedDaySource, ClosedDayStatus, EventStatus, IncidentStatus, LandingTheme, LandingThemeEffect, LandingThemeKeywordMode, NewsPendingAction (+7 more)
 
 ### Community 141 - "event-schedule.tsx"
-Cohesion: 0.10
-Nodes (22): Fact(), EventScheduleFacts(), EventSessionList(), SessionRow(), useScheduleSummary(), EventDetail, EventDetailPage(), generateMetadata() (+14 more)
+Cohesion: 0.11
+Nodes (20): Fact(), EventScheduleFacts(), EventSessionList(), SessionRow(), useScheduleSummary(), EventDetail, EventDetailPage(), PHASE_COPY (+12 more)
 
 ### Community 142 - "2026-07-04T00-27-38Z__src-app-public-page-tsx.md"
 Cohesion: 0.29
 Nodes (7): Capability spec: Events, forms & participant approval, Forms: template vs. instance, Lifecycle, Notifications, Participant approval, Sessions (per-occurrence cancel/reschedule), What an Event is
 
 ### Community 143 - "route.ts"
-Cohesion: 0.11
-Nodes (35): formatWhen(), MaintenanceBanner(), MaintenanceMessage(), TONE, windowSubtitle(), windowTone(), EMPTY, MaintenanceContext (+27 more)
+Cohesion: 0.06
+Nodes (56): formatWhen(), MaintenanceBanner(), MaintenanceMessage(), TONE, windowSubtitle(), windowTone(), EMPTY, MaintenanceContext (+48 more)
 
 ### Community 144 - "Files Created"
 Cohesion: 0.17
@@ -950,12 +944,12 @@ Cohesion: 0.17
 Nodes (11): Admin authoring UI, Comunicador role, Current state, Data model, Implementation plan, Milestone 4 — "Noticias" news section + Comunicador role, Open questions (needs a product decision before/while building), Public surface (+3 more)
 
 ### Community 147 - "occurrences.ts"
-Cohesion: 0.22
-Nodes (12): AuditPage(), AuditSearchParams, Pagination(), AuditLogTable(), entityTypeLabel(), attachLegacyOrderNames(), AuditLogListItem, listAuditEntityTypes() (+4 more)
+Cohesion: 0.26
+Nodes (11): AuditPage(), AuditSearchParams, AuditLogTable(), entityTypeLabel(), attachLegacyOrderNames(), AuditLogListItem, listAuditEntityTypes(), listAuditLogs() (+3 more)
 
 ### Community 148 - "page.tsx"
-Cohesion: 0.15
-Nodes (17): VisibilityEditor(), AnswerValidationResult, PublicFormField, field(), validateAnswer(), validateAnswers(), BuilderConditionOp, BuilderConditionState (+9 more)
+Cohesion: 0.08
+Nodes (32): VisibilityEditor(), AnswerValidationResult, PublicFormField, field(), validateAnswer(), validateAnswers(), BuilderConditionOp, BuilderConditionState (+24 more)
 
 ### Community 149 - "🚀 Deployment Notes"
 Cohesion: 0.17
@@ -1030,48 +1024,44 @@ Cohesion: 0.25
 Nodes (7): DB Availability, Files Created/Modified, `npx prisma generate` Result, Pre-existing TypeScript Errors (Expected), Self-Review, Task 1 Report: Prisma schema + migration, TypeScript Errors in New Files
 
 ### Community 167 - "page-auth.ts"
-Cohesion: 0.19
-Nodes (18): metadata, PoliciesIndexPage(), generateMetadata(), Params, PolicyPage(), generateMetadata(), Params, PolicyVersionsPage() (+10 more)
+Cohesion: 0.24
+Nodes (14): GET(), bodySchema, POST(), markUserEmailVerified(), consumeEmailVerificationToken(), scopeAppliesTo(), AuthorizationParams, AuthorizationValidation (+6 more)
 
 ### Community 168 - "Troubleshooting"
 Cohesion: 0.25
 Nodes (7): Changes Made, Concerns, `src/app/api/resources/[type]/route.ts` (collateral fix), `src/lib/db/resourceCalendar.ts`, Status: COMPLETE, Task 6 Report: DB layer — `src/lib/db/resourceCalendar.ts`, Test Summary
 
 ### Community 169 - "check-release.ts"
-Cohesion: 0.33
-Nodes (9): hashPassword(), revokeAllGrantsForUser(), formatRecoveryCode(), normalizeRecoveryCode(), generateCode(), hashCode(), RecoveryCodeStatus, redeemRecoveryCode() (+1 more)
+Cohesion: 0.19
+Nodes (13): code(), PUBLIC_REVALIDATE_SECONDS, read(), ROOT, hashPassword(), revokeAllGrantsForUser(), formatRecoveryCode(), normalizeRecoveryCode() (+5 more)
 
 ### Community 170 - "✅ Validation & Error Handling"
-Cohesion: 0.13
-Nodes (27): GET(), parseAllServices(), parseTimestamp(), actorSizeByReservationId(), approveReservationAndRejectConflicts(), START, countOccurrences(), DayWithReservations (+19 more)
+Cohesion: 0.11
+Nodes (32): GET(), parseAllServices(), parseTimestamp(), actorSizeByReservationId(), approveReservationAndRejectConflicts(), START, countOccurrences(), DayWithReservations (+24 more)
 
 ### Community 171 - "🗂️ What Was Created"
 Cohesion: 0.08
-Nodes (37): POST(), AcceptPoliciesPage(), metadata, Props, SignInPage(), AcceptanceEvidence, AcceptedPolicyItem, acceptedPolicyVersions (+29 more)
-
-### Community 172 - "page.tsx"
-Cohesion: 0.14
-Nodes (16): GET(), EventsPage(), EventsSearchParams, viewTabClass(), EventFilters(), EventAdminRow, Snapshot, SnapshotLoader (+8 more)
+Nodes (43): AcceptPoliciesPage(), metadata, Props, SignInPage(), metadata, PoliciesIndexPage(), generateMetadata(), Params (+35 more)
 
 ### Community 174 - "index.tsx"
-Cohesion: 0.08
-Nodes (20): ITEM_STATUS_LABELS, ItemsDiff(), OrderDiff(), OrderMovement(), RemovedLine(), WordParts(), configNavigation, ManagementLayoutProps (+12 more)
+Cohesion: 0.15
+Nodes (13): configNavigation, ManagementLayoutProps, navigation, NavigationItem, Sheet(), SheetClose(), SheetContent(), SheetDescription() (+5 more)
 
 ### Community 175 - "🎨 Visual Design Updates"
 Cohesion: 0.29
 Nodes (7): Basic Drag Operations, Cross-Day Dragging, Dialog Adjustments, Existing Reservations, 🧪 Testing Scenarios, Time Boundaries, Whole Day Events
 
 ### Community 176 - "humanize.ts"
-Cohesion: 0.09
-Nodes (35): subjectContext(), bool(), dateFmt, dateTime(), dateTimeFmt, enumOf(), FieldSpec, FieldSpecs (+27 more)
+Cohesion: 0.11
+Nodes (30): bool(), dateFmt, dateTime(), dateTimeFmt, enumOf(), FieldSpec, formatFieldValue(), image() (+22 more)
 
 ### Community 177 - "adminReservations.ts"
-Cohesion: 0.07
-Nodes (37): react, StatGrid(), StatGridSkeleton(), StatTile(), StatTileProps, StatTone, TONE_CLASSES, ReservationCard() (+29 more)
+Cohesion: 0.08
+Nodes (29): AdminReport(), AdminReportParams, aggregateForChart(), buildDurationRows(), ChartBar, DurationRow, DurationTable(), minutesToDisplay() (+21 more)
 
 ### Community 178 - "user-layout.tsx"
-Cohesion: 0.25
-Nodes (10): EditClosedDayPage(), ClosedDayImpact(), getApprovalPreview(), previewConflictingPending(), ClosureImpactItem, getReservationsAffectedByClosure(), ApprovalConflictKind, classifyConflict() (+2 more)
+Cohesion: 0.12
+Nodes (9): ITEM_STATUS_LABELS, ItemsDiff(), OrderDiff(), OrderMovement(), RemovedLine(), WordParts(), FieldChange, ItemRow (+1 more)
 
 ### Community 179 - "SDD Progress Ledger — Spaces & Resources Redesign"
 Cohesion: 0.29
@@ -1102,8 +1092,8 @@ Cohesion: 0.29
 Nodes (6): Engineering input, Milestone 7 — Proposals (community suggestion box), Open questions (needs a product decision before/while building), Use case (as described 2026-09-21), Visibility & moderation (2026-09-21), What needs building
 
 ### Community 186 - "task-6-review-pkg.md"
-Cohesion: 0.31
-Nodes (8): ClosedDaysPage(), EMPTY, SCOPES, tabClass(), ClosuresNotice(), formatDateRange(), ClosedDayScope, listClosedDays()
+Cohesion: 0.14
+Nodes (23): ClosedDaysPage(), EMPTY, SCOPES, tabClass(), ClosuresNotice(), startOfDateKeyMs(), closureIntervalOnDay(), ClosureLike (+15 more)
 
 ### Community 187 - "task-7-review-pkg.md"
 Cohesion: 0.33
@@ -1146,8 +1136,8 @@ Cohesion: 0.50
 Nodes (3): DEBIAN_FRONTEND, log(), 01-bootstrap.sh script
 
 ### Community 197 - "📊 Performance Considerations"
-Cohesion: 0.29
-Nodes (7): MAINTENANCE_AREA_IDS, MAINTENANCE_MODES, MAINTENANCE_PRESETS, MaintenancePreset, MaintenanceInput, maintenanceInputSchema, base
+Cohesion: 0.20
+Nodes (12): ActivityCalendar(), CALENDAR_VIEWS, CalendarView, cap(), defaultViewFor(), isCalendarView(), shiftAnchor(), Timed (+4 more)
 
 ### Community 198 - "index.tsx"
 Cohesion: 0.13
@@ -1162,8 +1152,8 @@ Cohesion: 0.40
 Nodes (5): 1. Overlapping Reservations, 2. Mouse Leaves Calendar While Dragging, 3. Rapid Click-Release (No Drag), 4. Timezone Handling, 🐛 Known Edge Cases
 
 ### Community 201 - "registry.ts"
-Cohesion: 0.15
-Nodes (15): GET(), isOrderableField(), ORDERABLE_FIELDS, getRegisteredUsers(), getRegisteredUsersSummary(), GetUsersOptions, GetUsersResult, latestAcceptancePerPolicy() (+7 more)
+Cohesion: 0.11
+Nodes (18): GET(), isOrderableField(), ORDERABLE_FIELDS, GET(), now(), createReservation(), getRegisteredUsers(), getRegisteredUsersSummary() (+10 more)
 
 ### Community 202 - "🔄 What Changed"
 Cohesion: 0.12
@@ -1174,8 +1164,8 @@ Cohesion: 0.40
 Nodes (5): Mouse Event Handling, Position Calculation, State Management, 🔧 Technical Implementation, Time Snapping
 
 ### Community 204 - "index.tsx"
-Cohesion: 0.20
-Nodes (14): Parts(), PolicyDiff(), DiffOp, diffSequence(), diffText(), mergeParts(), TextDiffLine, tokenize() (+6 more)
+Cohesion: 0.23
+Nodes (11): Parts(), PolicyDiff(), text(), DiffOp, diffSequence(), diffText(), mergeParts(), TextDiffLine (+3 more)
 
 ### Community 205 - "mobile-shots.mjs"
 Cohesion: 0.12
@@ -1186,8 +1176,8 @@ Cohesion: 0.40
 Nodes (5): 1. Calendar not loading, 2. Cannot create reservation, 3. Slots not showing as occupied, Common Issues, 🐛 Troubleshooting
 
 ### Community 207 - "scripts"
-Cohesion: 0.09
-Nodes (55): walk(), WalkInForm(), inputNodeToEditor(), nodeToBuilderField(), FileField(), formatBytes(), NodeList(), NodeListProps (+47 more)
+Cohesion: 0.11
+Nodes (45): walk(), WalkInForm(), inputNodeToEditor(), nodeToBuilderField(), NodeRenderer(), ParticipantDataField(), PublicForm(), AnswerMap (+37 more)
 
 ### Community 208 - "Decisiones"
 Cohesion: 0.14
@@ -1202,20 +1192,20 @@ Cohesion: 0.40
 Nodes (5): 🔮 Future Roadmap, Phase 1: Current (V2.0), Phase 2: Near Future (V2.1), Phase 3: Advanced (V2.2), Phase 4: Enterprise (V3.0)
 
 ### Community 211 - "task-10-brief.md"
-Cohesion: 0.22
-Nodes (8): Alternativa descartada por ahora, Decisiones del usuario (2026-11-25), Diseño, Milestone 45 — Exportar el calendario (Google Calendar y otros), Pregunta del usuario, Propuesta, Registro, Respuesta corta
+Cohesion: 0.24
+Nodes (10): AdminLayoutProps, UserLayoutProps, CurrentUser, UserContext, UserProvider(), ALLOWED_PREFIXES, policyGateUrl(), safeGateNext() (+2 more)
 
 ### Community 212 - "task-11-brief.md"
-Cohesion: 0.39
-Nodes (6): CalendarItem, aggregateOccupancy(), AggregateOptions, occupancyLabel(), occupancyLevel(), res()
+Cohesion: 0.19
+Nodes (11): MIGRATION, PRE_MIGRATION_ROLE_PERMISSIONS, isPermission(), NO_PERMISSIONS, PERMISSION_GROUPS, PERMISSION_LABELS, PERMISSION_SET, PERMISSIONS (+3 more)
 
 ### Community 213 - "task-12-brief.md"
 Cohesion: 0.40
 Nodes (5): D10 — El chequeo de capacidad de inscripciones no tenía guarda de concurrencia _(Alto)_, D11 — La capacidad podía bajar por debajo de las inscripciones existentes _(Alto)_, D12 — Una falla del mail de inscripción informaba que la inscripción falló _(Alto)_, D13 — El rate limiting se podía evadir con un header falsificable _(Medio)_, Parte 3 — Inscripciones y capacidad de eventos
 
 ### Community 214 - "Milestone 23 — Días cerrados (feriados, vacaciones y cierres parciales)"
-Cohesion: 0.07
-Nodes (54): CheckInEventsPage(), CheckInActions, CheckInCell(), EventCheckIn(), ListData, looksLikeEmail(), memberHaystack(), MemberRow (+46 more)
+Cohesion: 0.11
+Nodes (33): CheckInEventsPage(), CheckInEventListItem, CheckInEventView, CheckInMember, checkInParticipant, CheckInResult, CheckInSummary, getCheckInEvent() (+25 more)
 
 ### Community 215 - "task-2-brief.md"
 Cohesion: 0.40
@@ -1226,8 +1216,8 @@ Cohesion: 0.40
 Nodes (4): Self-review findings, Task 2 Report, TypeScript compilation result, What changed in seed.ts
 
 ### Community 217 - "task-4-brief.md"
-Cohesion: 0.38
-Nodes (5): SyncHolidaysButton(), SyncSummary, CLOSED_DAY_SOURCE_LABELS, CLOSED_DAY_STATUS_LABELS, formatDateKey()
+Cohesion: 0.20
+Nodes (11): canUseTool(), FORBIDDEN_PERMISSIONS, McpToolName, NEWS_READ, ALL_SCOPES, ALL_TOOLS, PUBLIC, RESERVATIONS (+3 more)
 
 ### Community 218 - "task-4-report.md"
 Cohesion: 0.83
@@ -1274,12 +1264,12 @@ Cohesion: 0.50
 Nodes (4): ✅ Allowed Actions, 📋 Business Rules, 🚫 Restrictions, ⏰ Time Constraints
 
 ### Community 271 - "DIAGRAM.md"
-Cohesion: 0.15
-Nodes (15): POST(), DELETE(), PUT(), MANUAL_CLOSED_DAY_SOURCES, deleteClosedDay(), getClosedDay(), ListClosedDaysResult, setClosedDayStatus() (+7 more)
+Cohesion: 0.11
+Nodes (22): POST(), DELETE(), PUT(), POST(), MANUAL_CLOSED_DAY_SOURCES, getReservationsAffectedByClosure(), createClosedDay(), deleteClosedDay() (+14 more)
 
 ### Community 273 - "CREATE_RESERVATION.md"
 Cohesion: 0.07
-Nodes (61): POST(), GET(), Params, DELETE(), PUT(), POST(), POST(), POST() (+53 more)
+Nodes (51): POST(), DELETE(), GET(), PUT(), GET(), DELETE(), GET(), PUT() (+43 more)
 
 ### Community 275 - "GET_CALENDAR_RESERVATIONS.md"
 Cohesion: 0.50
@@ -1290,32 +1280,32 @@ Cohesion: 0.50
 Nodes (4): Desktop, Mobile, 📱 Responsive Behavior, Tablet
 
 ### Community 326 - "reservations.ts"
-Cohesion: 0.11
-Nodes (25): CalendarTemplateClient(), createReservationException(), deleteReservation(), ReservationWithRelations, createReservationType(), getReservationTypeByCode(), listReservationTypeOptions(), listReservationTypes() (+17 more)
+Cohesion: 0.09
+Nodes (28): isOnLedgerGrid(), getActiveClosuresForWindow(), createReservationType(), getReservationTypeByCode(), listReservationTypeOptions(), preferredTypeCode(), reservationTypeCodeFromName(), ReservationTypeInput (+20 more)
 
 ### Community 327 - "Municipalidad de Concepción del Uruguay"
-Cohesion: 0.14
-Nodes (24): ANY_ENTITY_FIELD_LABELS, asRecord(), buildChangeSummary(), buildFieldChanges(), buildItemsChange(), buildOrderRows(), buildSetChange(), capitalize() (+16 more)
+Cohesion: 0.16
+Nodes (22): ANY_ENTITY_FIELD_LABELS, asRecord(), buildChangeSummary(), buildFieldChanges(), buildItemsChange(), buildOrderRows(), buildSetChange(), capitalize() (+14 more)
 
 ### Community 352 - "READ Operations"
-Cohesion: 0.08
-Nodes (29): @prisma/client, adapter, main(), prisma, EmailIdentityValidationError, isGmailConsumerDomain(), normalizeEmailForIdentity(), parseEmailIdentityForNormalization() (+21 more)
+Cohesion: 0.12
+Nodes (21): @prisma/client, adapter, main(), prisma, getUserEvents(), linkParticipantsToUser(), EmailIdentityValidationError, isGmailConsumerDomain() (+13 more)
 
 ### Community 353 - "page.tsx"
 Cohesion: 0.19
 Nodes (12): APP_PATHS, EXCLUDED, pkg, released, warnOnly, ASSETS, pkg, compareSemver() (+4 more)
 
 ### Community 354 - "package.json"
-Cohesion: 0.29
-Nodes (6): lint-staged, *.{json,md,mdx,css}, *.{ts,tsx,js,jsx,mjs,cjs}, name, private, version
+Cohesion: 0.17
+Nodes (11): lint-staged, *.{json,md,mdx,css}, *.{ts,tsx,js,jsx,mjs,cjs}, name, overrides, postcss, sharp, unzipper (+3 more)
 
 ### Community 355 - "release-manifest.mjs"
 Cohesion: 0.14
 Nodes (13): 1 y 2 — el diálogo de detalle del calendario, 2 — barrido de enums mostrados en crudo, 3 — elegir columnas, 4 — columna «Políticas», Diagnóstico, Fuera de alcance, Lo que se hizo, Milestone 29 — Arreglos de UI: eventos en el calendario, estados legibles y tabla de usuarios (+5 more)
 
 ### Community 356 - "markdown-editor.tsx"
-Cohesion: 0.08
-Nodes (33): POST(), GET(), POST(), metadata, ResponsePage(), SubmittedPage(), applicableTo(), DecisionDialog() (+25 more)
+Cohesion: 0.10
+Nodes (30): metadata, ResponsePage(), SubmittedPage(), ParticipantRow, EventFormLayout(), FormMessageCard(), blocksReRegistration(), DECISION_SOURCE_STATUSES (+22 more)
 
 ### Community 357 - "🎉 Success!"
 Cohesion: 0.33
@@ -1326,8 +1316,8 @@ Cohesion: 0.33
 Nodes (6): args, canonical(), dryRun, main(), out, outIdx
 
 ### Community 359 - "access.test.ts"
-Cohesion: 0.24
-Nodes (12): GET(), isUniqueViolation(), POST(), AdminReservationsPage(), createSpace(), getPublicAmenities(), getPublicSpaces(), getSpacesByKind() (+4 more)
+Cohesion: 0.13
+Nodes (18): GET(), AdminCalendarPage(), AdminReservationsPage(), EditSpacePage(), SpacePage(), SpaceEditable, UserFeedView, getPublicAmenities() (+10 more)
 
 ### Community 360 - "📚 Documentation Updates"
 Cohesion: 0.10
@@ -1338,8 +1328,8 @@ Cohesion: 0.50
 Nodes (3): Global Constraints, SDD Progress Ledger — Spaces & Resources Redesign, Tasks
 
 ### Community 362 - "event-occurrence-update.ts"
-Cohesion: 0.17
-Nodes (15): ManagementBreadcrumbs(), Breadcrumb(), BreadcrumbEllipsis(), BreadcrumbItem(), BreadcrumbLink(), BreadcrumbList(), BreadcrumbPage(), BreadcrumbSeparator() (+7 more)
+Cohesion: 0.16
+Nodes (16): ManagementBreadcrumbs(), SpaceNavItem, Breadcrumb(), BreadcrumbEllipsis(), BreadcrumbItem(), BreadcrumbLink(), BreadcrumbList(), BreadcrumbPage() (+8 more)
 
 ### Community 363 - "DayColumn.tsx"
 Cohesion: 0.40
@@ -1370,8 +1360,8 @@ Cohesion: 0.50
 Nodes (3): Commits, Diff, Stat
 
 ### Community 370 - "🔧 How to Add New Resource Type"
-Cohesion: 0.40
-Nodes (5): EditSpacePage(), SpaceEditable, getSpaceFaqs(), SpaceInput, SpaceFaq
+Cohesion: 0.21
+Nodes (8): GET(), Params, AdmissionRequiredError, registerEmailSchema, checkInSchema, checkInUndoSchema, session, walkInSchema
 
 ### Community 371 - "Utility Functions"
 Cohesion: 0.50
@@ -1398,8 +1388,8 @@ Cohesion: 0.40
 Nodes (4): Milestone 5 — Cancel one occurrence vs. the whole series (regular reservations), Open questions (needs a product decision before/while building), Use case, What needs building
 
 ### Community 378 - "UPDATE Operations"
-Cohesion: 0.29
-Nodes (18): buildExportDocument(), CHART_COLORS, col(), dailySheet(), EVENT_PART_LABELS, eventSheet(), eventsPeriodSheet(), fact() (+10 more)
+Cohesion: 0.22
+Nodes (24): dateKeyFromUnixMs(), buildExportDocument(), CHART_COLORS, col(), dailySheet(), EVENT_PART_LABELS, eventSheet(), eventsPeriodSheet() (+16 more)
 
 ### Community 379 - "Utility Functions"
 Cohesion: 0.50
@@ -1434,8 +1424,8 @@ Cohesion: 0.67
 Nodes (3): Database Query Performance, Optimizations, 📊 Performance Considerations
 
 ### Community 388 - "spaces.ts"
-Cohesion: 0.13
-Nodes (13): INCIDENT_STATUSES, IncidentStatusBadge(), PARTICIPANT_STATUS_TONE, ParticipantStatusBadge(), RESERVATION_STATUSES, StatusBadge(), TONE_CLASSES, USER_STATUSES (+5 more)
+Cohesion: 0.29
+Nodes (7): EditLandingThemePage(), getLandingTheme(), EMPTY_LANDING_THEME, LandingThemeRow, landingThemeToFormValues(), LandingThemeInput, base
 
 ### Community 389 - "Use case: book a recurring space, then skip one week"
 Cohesion: 0.67
@@ -1454,20 +1444,20 @@ Cohesion: 0.67
 Nodes (3): Optimizations, 📊 Performance Considerations, Potential Bottlenecks
 
 ### Community 393 - "0002-magic-link-login.md"
-Cohesion: 0.13
-Nodes (21): CLOSED_MESSAGES, generateMetadata(), getPublicForm, PublicFormPage(), metadata, roboto, robotoMono, RootLayout() (+13 more)
+Cohesion: 0.60
+Nodes (3): NewClosedDayPage(), emptyClosedDay(), ClosedDayInput
 
 ### Community 395 - "index.tsx"
-Cohesion: 0.13
-Nodes (23): AdminReportParams, buildCoverage(), buildDailyStats(), buildPeriodSummary(), fetchRangeData(), getReportForRange(), OccurrenceDay, OccurrenceGroup (+15 more)
+Cohesion: 0.17
+Nodes (17): GET(), toDateKey(), upsertSnapshot(), buildCoverage(), buildDailyStats(), buildPeriodSummary(), fetchRangeData(), getReportForRange() (+9 more)
 
 ### Community 396 - "🎯 Success Metrics"
-Cohesion: 0.07
-Nodes (65): MagicLinkPage(), BannedPage(), ToneBadge(), BulkActionBar(), LoadError(), LoadingLogo(), LogoCardProps, ContentProps (+57 more)
+Cohesion: 0.05
+Nodes (81): react, PAGE_SIZE_OPTIONS, UsersResponse, signUpSchema, LogoLaNube(), LogoProps, StatusIcon(), BulkActionBar() (+73 more)
 
 ### Community 397 - "🎯 User Flow Comparison"
-Cohesion: 0.40
-Nodes (4): code(), PUBLIC_REVALIDATE_SECONDS, read(), ROOT
+Cohesion: 0.50
+Nodes (3): Cambios internos, Para el equipo, Para quienes usan La Nube
 
 ### Community 398 - "page.tsx"
 Cohesion: 0.40
@@ -1482,12 +1472,12 @@ Cohesion: 0.20
 Nodes (10): F2.1 — The focus indicator is invisible in light mode, app-wide _(Critical)_, F2.2 — `--muted-foreground` fails AA in light mode; ~220 usages _(High)_, F2.3 — `text-la-nube-primary` fails AA as a text color _(Medium)_, F2.4 — `bg-clip-text` gradient headings are near-invisible at their light end _(High)_, F2.5 — `WeekCalendar` is mouse-only and color-coded _(Critical)_, F2.6 — Status badges are duplicated four times and none is theme-aware _(Medium)_, F2.7 — 786 hardcoded palette literals bypass the token system _(Medium — root cause of F2.6)_, F2.8 — `--border` at 1.26:1 makes inputs effectively borderless _(Medium)_ (+2 more)
 
 ### Community 401 - "server.ts"
-Cohesion: 0.23
-Nodes (11): AUDIT_FIELD_KEY, POST(), notifyReservationDecision(), PATCH(), actorLabelFor(), ActorSource, diffFields(), buildReservationAuditContext() (+3 more)
+Cohesion: 0.10
+Nodes (26): AUDIT_FIELD_KEY, POST(), GET(), STATUS_FILTERS, notifyReservationDecision(), PATCH(), actorLabelFor(), ActorSource (+18 more)
 
 ### Community 402 - "auditEventDef"
-Cohesion: 0.43
-Nodes (4): COVER_VIEWBOX, CoverNode, coverPattern, rng()
+Cohesion: 0.29
+Nodes (7): GeneratedCover(), GRADIENTS, NewsCover(), COVER_VIEWBOX, CoverNode, coverPattern, rng()
 
 ### Community 403 - "particles-layout.tsx"
 Cohesion: 0.12
@@ -1498,8 +1488,8 @@ Cohesion: 0.50
 Nodes (3): Para el equipo de gestión, Para quienes usan La Nube, Privacidad y transparencia
 
 ### Community 407 - "route.ts"
-Cohesion: 0.09
-Nodes (34): WindowKey, AnnualRangeValue, DatePicker(), DatePickerProps, dateToKey(), formatKey(), keyToDate(), DateRangePicker() (+26 more)
+Cohesion: 0.06
+Nodes (45): adminUsersBaseColumns, AdminUsersColumnsOptions, buildAdminUsersColumns(), DataTableColumnHeaderProps, formatDate(), formatPolicyVersion(), PolicyStatusCell(), resolveRoleLabel() (+37 more)
 
 ### Community 408 - "inline-rich-text.tsx"
 Cohesion: 0.25
@@ -1510,28 +1500,20 @@ Cohesion: 0.13
 Nodes (14): Cambios frente al diseño (decididos al implementar), Check-in por integrante, Criterios de aceptación, Datos: integrantes materializados, Diseño, Forma del participante (por formulario), Fuera de alcance, Idea original (2026-11-17, conservada) (+6 more)
 
 ### Community 411 - "Milestone 12 — Auditoría de dominio: integridad de reservas, deriva al editar lo publicado, retención"
-Cohesion: 0.18
-Nodes (12): ChangelogPage(), generateMetadata(), Params, ReleasePage(), Entry, TableOfContents(), ReadingProgress(), adjacentReleases() (+4 more)
+Cohesion: 0.17
+Nodes (11): generateMetadata(), Params, ReleasePage(), Entry, TableOfContents(), ReadingProgress(), adjacentReleases(), getRelease() (+3 more)
 
 ### Community 416 - "index.tsx"
 Cohesion: 0.29
 Nodes (6): Criterios de aceptación, Diseño, Milestone 44 — Motivo por sesión al cambiar sesiones, Qué pidió el usuario (2026-11-25), Registro, Situación
 
-### Community 418 - "middleware.ts"
-Cohesion: 0.60
-Nodes (4): GET(), STATUS_FILTERS, listProfileChangeRequestsForAdmin(), ProfileChangeStatusFilter
-
 ### Community 419 - "🎯 User Flow Comparison"
 Cohesion: 0.67
 Nodes (3): 🎨 Design Highlights, Responsive Design, Visual States
 
-### Community 430 - "evaluate.ts"
-Cohesion: 0.14
-Nodes (23): FieldPreview(), FormPicker(), FormPickerField, FormPickerProps, FormPickerTemplate, Command, CommandEmpty, CommandGroup (+15 more)
-
 ### Community 432 - "🎯 Benefits"
-Cohesion: 0.16
-Nodes (22): csvCell(), csvValue(), GET(), ParticipantsPage(), dateFmt(), DECIDABLE, ParticipantsTable(), ParticipantsTableProps (+14 more)
+Cohesion: 0.15
+Nodes (20): csvCell(), csvValue(), GET(), looksLikeEmail(), memberHaystack(), normalizeSearch(), ParticipantsTable(), applicableTo() (+12 more)
 
 ### Community 434 - "server.ts"
 Cohesion: 0.13
@@ -1550,16 +1532,12 @@ Cohesion: 0.15
 Nodes (12): Calendario: decisiones tomadas al implementar, Calendario: lo que se hizo, Caso de uso, Decisiones tomadas al implementar, Diseño, Exportar reportes (pedido junto con este milestone), Lo que se hizo, Milestone 32 — Calendario de actividades (+4 more)
 
 ### Community 452 - "serialize.ts"
-Cohesion: 0.08
-Nodes (41): POST(), EditNewsPage(), createNewsPost(), decideNewsPendingAction(), FeaturedNewsItem, getLandingNews(), getNewsPostById(), getOtherPublishedNews() (+33 more)
-
-### Community 454 - "areas.ts"
-Cohesion: 0.70
-Nodes (4): EditEventPage(), eventToFormDefaults(), getEvent(), getEventSessionExceptions()
+Cohesion: 0.06
+Nodes (73): POST(), POST(), POST(), POST(), assertOwnedOrPrivileged(), DELETE(), GET(), PUT() (+65 more)
 
 ### Community 456 - "snapshots.ts"
-Cohesion: 0.31
-Nodes (7): AdminNewsPage(), newsFilterHref(), NewsSearchParams, EditLandingThemePage(), getLandingTheme(), listAdminNewsPosts(), landingThemeToFormValues()
+Cohesion: 0.43
+Nodes (5): AdminNewsPage(), newsFilterHref(), NewsSearchParams, Pagination(), listAdminNewsPosts()
 
 ### Community 457 - "🚀 Performance Considerations"
 Cohesion: 0.50
@@ -1587,11 +1565,11 @@ Nodes (8): Architecture Overview, Authentication Flow, Complex DB Features, Data
 
 ### Community 464 - "maintenance-banner.tsx"
 Cohesion: 0.08
-Nodes (49): GET(), PATCH(), POST(), ALLOWED_TYPES, POST(), GET(), ALLOWED_TYPES, POST() (+41 more)
+Nodes (43): GET(), PATCH(), ALLOWED_TYPES, POST(), ALLOWED_TYPES, POST(), ALLOWED_TYPES, POST() (+35 more)
 
 ### Community 466 - "getSpacesByKind"
-Cohesion: 0.20
-Nodes (13): reservationStatusLabel(), BUSINESS_HOURS, ALWAYS, CalendarLegend(), DayColumn(), DayColumnProps, DayHeaderCell(), isOwnOccurrence() (+5 more)
+Cohesion: 0.13
+Nodes (22): reservationStatusLabel(), bookingFormSchema, formatDuration(), BUSINESS_HOURS, fromUtcMs(), getSlotStyle(), ALWAYS, CalendarLegend() (+14 more)
 
 ### Community 467 - "📊 Performance"
 Cohesion: 0.29
@@ -1605,17 +1583,13 @@ Nodes (13): Ajuste de la cuarta tanda (el usuario la vio y seguía ilegible), Ar
 Cohesion: 0.33
 Nodes (6): Check if User Has Active Reservations, Check Resource Availability, Get Actor Size, Get Conflicting Reservations, Get Reservation Statistics, Utility Functions
 
-### Community 470 - "columns.tsx"
-Cohesion: 0.35
-Nodes (12): format(), accentClass(), BuildingDetails(), DayColumn(), hm(), ItemChip(), itemClasses(), ItemDetails() (+4 more)
-
 ### Community 471 - "🔧 How to Add New Resource Type"
 Cohesion: 0.40
 Nodes (5): 🔧 How to Add New Resource Type, Step 1: Add Resource Type to Database, Step 2: Seed Resources, Step 3: Add API Route Mapping, Step 4: Create Page
 
 ### Community 472 - "page.tsx"
-Cohesion: 0.14
-Nodes (22): POST(), GET(), POST(), GET(), POST(), POST(), POST(), reorderSchema (+14 more)
+Cohesion: 0.06
+Nodes (52): POST(), GET(), POST(), addSchema, DELETE(), GET(), Params, POST() (+44 more)
 
 ### Community 473 - "🎨 Consistent User Experience"
 Cohesion: 0.50
@@ -1646,8 +1620,8 @@ Cohesion: 0.50
 Nodes (3): Cambios internos, Para el equipo, Para quienes usan La Nube
 
 ### Community 480 - "server.ts"
-Cohesion: 0.07
-Nodes (54): bodySchema, POST(), first(), metadata, OAuthAuthorizePage(), SearchParams, canUseTool(), FORBIDDEN_PERMISSIONS (+46 more)
+Cohesion: 0.13
+Nodes (24): CimdDocument, CimdError, cimdSchema, fetchCimdDocument(), fetchText(), safeLookup(), assertRedirectUris(), dcrRequestSchema (+16 more)
 
 ### Community 481 - "admin-page-guards.test.ts"
 Cohesion: 0.40
@@ -1658,36 +1632,36 @@ Cohesion: 0.67
 Nodes (3): Load Times, Optimizations, 📊 Performance
 
 ### Community 483 - "clients.ts"
-Cohesion: 0.60
-Nodes (3): EditFormPage(), DeleteFormButton(), getFormTemplate()
+Cohesion: 0.23
+Nodes (13): EditFormPage(), DeleteFormButton(), syncEventForm(), bindFormToEvent(), cloneTemplateToInstance(), createFormTemplate(), getFormTemplate(), schemaJson() (+5 more)
 
 ### Community 484 - "🎯 User Flow Comparison"
 Cohesion: 0.67
 Nodes (3): 🎯 User Flow Comparison, V1 Flow (5 steps), V2 Flow (4 steps)
 
 ### Community 486 - "auth.ts"
-Cohesion: 0.11
-Nodes (26): ActivityCalendarData, CalendarItemKind, calendarNavigationEndMs(), closureItems(), hhmm(), MAINTENANCE_MODE_LABELS, maintenanceItems(), MaintenanceLike (+18 more)
+Cohesion: 0.18
+Nodes (15): ActivityCalendarData, CalendarItemKind, closureItems(), hhmm(), MAINTENANCE_MODE_LABELS, maintenanceItems(), MaintenanceLike, CalendarViewer (+7 more)
 
 ### Community 487 - "string.ts"
-Cohesion: 0.39
-Nodes (5): MdxComponent, POLICY_CONTENT, PolicyContent(), textOf(), slugify()
+Cohesion: 0.15
+Nodes (12): FramedImage(), components, componentsWithIds, Markdown(), READING_CLASSES, SHIFT, EventHero(), MdxComponent (+4 more)
 
 ### Community 488 - "routes.d.ts"
 Cohesion: 0.67
 Nodes (3): 🗄️ Database Requirements, Required Resources, Seed Data
 
 ### Community 490 - "Milestone 36 — Amistades, directorio e invitados a una reserva"
-Cohesion: 0.07
-Nodes (21): Alcance propuesto, Caso de uso, Milestone 27 — Mis reservas: historial y listado propio, Preguntas abiertas, Situación actual (verificada en el código), Caso de uso, Lo que dijo el usuario, Milestone 33 — Eventos en varios espacios / todo el edificio (+13 more)
+Cohesion: 0.05
+Nodes (29): Alcance propuesto, Caso de uso, Milestone 27 — Mis reservas: historial y listado propio, Preguntas abiertas, Situación actual (verificada en el código), Caso de uso, Lo que dijo el usuario, Milestone 33 — Eventos en varios espacios / todo el edificio (+21 more)
 
 ### Community 491 - "Milestone 33 — Eventos en varios espacios / todo el edificio"
-Cohesion: 0.25
-Nodes (9): AuditDetailPanel(), AUDIT_ACTION_LABELS, auditActionLabel(), CASCADED_ACTIONS, AUDIT_EXEMPT, actionVerbTag(), entryFieldChanges(), auditEventDef (+1 more)
+Cohesion: 0.20
+Nodes (12): AuditDetailPanel(), AUDIT_ACTION_LABELS, auditActionLabel(), CASCADED_ACTIONS, AUDIT_EXEMPT, subjectContext(), FieldSpecs, actionVerbTag() (+4 more)
 
 ### Community 493 - "unsaved-changes.ts"
 Cohesion: 0.04
-Nodes (94): AdminCheckInPage(), AdminDashboard(), IncidentsPage(), ALL_SPACES_OPTION, ReservationsPageContent(), AdminUsersPage(), DashboardPage(), AdminResourceTypeCombobox() (+86 more)
+Nodes (102): WindowKey, AdminUsersPage(), DashboardPage(), ProfileSettingsPage(), selectionColumn(), useBulkAction(), CopyField(), CopyFieldProps (+94 more)
 
 ### Community 494 - "page.tsx"
 Cohesion: 0.29
@@ -1701,37 +1675,29 @@ Nodes (6): Milestone 46 — Notificaciones por WhatsApp, Plantillas propuestas (
 Cohesion: 0.50
 Nodes (3): Cambios internos, Para el equipo, Para quienes usan La Nube
 
-### Community 501 - "serialize.ts"
-Cohesion: 0.48
-Nodes (5): cachedRead(), deserializeFromCache(), isTagged(), serializeForCache(), Tagged
-
-### Community 502 - "auth.ts"
-Cohesion: 0.07
-Nodes (38): GET(), MaintainRow, GET(), toDateKey(), upsertSnapshot(), ManagementGroupLayout(), recordAudit(), recordAuditFromSession() (+30 more)
-
 ### Community 505 - "1.4.0.md"
 Cohesion: 0.50
 Nodes (3): Cambios internos, Para el equipo, Para quienes usan La Nube
 
 ## Knowledge Gaps
-- **2518 isolated node(s):** `husky.sh script`, `$schema`, `style`, `rsc`, `tsx` (+2513 more)
+- **2525 isolated node(s):** `husky.sh script`, `$schema`, `style`, `rsc`, `tsx` (+2520 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **192 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **193 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `cn()` connect `Incident Management` to `Admin Pages & Check-In`, `Task 6 Report: DB layer — `src/lib/db/resourceCalendar.ts``, `spaces.ts`, `Authentication Pages`, `🎯 Success Metrics`, `event-schedule.tsx`, `Admin Service Timeline`, `🎉 Success!`, `Event Sessions & Form`, `route.ts`, `Prisma & Email Infrastructure`, `UI Card & Drawer Components`, `particles-layout.tsx`, `route.ts`, `Milestone 12 — Auditoría de dominio: integridad de reservas, deriva al editar lo publicado, retención`, `Social Media Links`, `Database Seeding`, `API Route Handlers`, `evaluate.ts`, `index.tsx`, `adminReservations.ts`, `App Layout & Fonts`, `index.tsx`, `getSpacesByKind`, `columns.tsx`, `markdown-editor.tsx`, `event-occurrence-update.ts`, `5. Components`, `unsaved-changes.ts`, `layout.tsx`, `api.ts`, `index.tsx`, `Política de Privacidad de La Nube`?**
+- **Why does `cn()` connect `Incident Management` to `Admin Pages & Check-In`, `Task 6 Report: DB layer — `src/lib/db/resourceCalendar.ts``, `🎯 Success Metrics`, `event-schedule.tsx`, `Admin Service Timeline`, `🎉 Success!`, `Event Sessions & Form`, `route.ts`, `Prisma & Email Infrastructure`, `particles-layout.tsx`, `auditEventDef`, `route.ts`, `Milestone 12 — Auditoría de dominio: integridad de reservas, deriva al editar lo publicado, retención`, `Social Media Links`, `Database Seeding`, `API Route Handlers`, `index.tsx`, `adminReservations.ts`, `user-layout.tsx`, `App Layout & Fonts`, `index.tsx`, `getSpacesByKind`, `markdown-editor.tsx`, `string.ts`, `event-occurrence-update.ts`, `Spaces & Resources Redesign`, `unsaved-changes.ts`, `layout.tsx`, `api.ts`, `index.tsx`, `Política de Privacidad de La Nube`?**
   _High betweenness centrality (0.042) - this node is a cross-community bridge._
-- **Why does `nowMs()` connect `auth.ts` to `New Files`, `Forms & Notification Layer`, `Resource Reservation API`, `Authentication Pages`, `✨ Key Features`, `CRUD API Endpoints`, `index.tsx`, `event-schedule.tsx`, `DIAGRAM.md`, `CREATE_RESERVATION.md`, `UI Card & Drawer Components`, `page-auth.ts`, `layout.tsx`, `check-release.ts`, `🗂️ What Was Created`, `page.tsx`, `user-layout.tsx`, `task-6-review-pkg.md`, `Privacy Policy & Legal`, `App Entrypoint Script`, `serialize.ts`, `reservations.ts`, `Spaces Constants`, `registry.ts`, `maintenance-banner.tsx`, `Milestone 23 — Días cerrados (feriados, vacaciones y cierres parciales)`, `server.ts`, `markdown-editor.tsx`, `auth.ts`, `Spaces & Resources Redesign`, `📁 Model Files`, `CREATE Operations`, `⚠️ Restart Dev Server Required`?**
+- **Why does `nowMs()` connect `Forms & Notification Layer` to `New Files`, `Node.js Dependencies`, `Resource Reservation API`, `Authentication Pages`, `✨ Key Features`, `0002-magic-link-login.md`, `CRUD API Endpoints`, `index.tsx`, `event-schedule.tsx`, `DIAGRAM.md`, `User Settings & Theming`, `CREATE_RESERVATION.md`, `server.ts`, `UI Card & Drawer Components`, `page-auth.ts`, `layout.tsx`, `check-release.ts`, `🗂️ What Was Created`, `page.tsx`, `task-6-review-pkg.md`, `Privacy Policy & Legal`, `App Entrypoint Script`, `serialize.ts`, `reservations.ts`, `Spaces Constants`, `registry.ts`, `maintenance-banner.tsx`, `getSpacesByKind`, `Milestone 23 — Días cerrados (feriados, vacaciones y cierres parciales)`, `page.tsx`, `server.ts`, `markdown-editor.tsx`, `auth.ts`, `Spaces & Resources Redesign`, `5. Components`, `📁 Model Files`, `api.ts`, `CREATE Operations`, `Meeting Room Feature - Google Calendar Style`, `⚠️ Restart Dev Server Required`?**
   _High betweenness centrality (0.028) - this node is a cross-community bridge._
-- **Why does `Button()` connect `route.ts` to `Admin Pages & Check-In`, `New Files`, `spaces.ts`, `Authentication Pages`, `🎯 Success Metrics`, `event-schedule.tsx`, `Admin Service Timeline`, `🎉 Success!`, `Event Sessions & Form`, `Prisma & Email Infrastructure`, `occurrences.ts`, `Incident Management`, `Social Media Links`, `Database Seeding`, `API Route Handlers`, `page.tsx`, `evaluate.ts`, `index.tsx`, `🎯 Benefits`, `adminReservations.ts`, `user-layout.tsx`, `App Layout & Fonts`, `task-6-review-pkg.md`, `snapshots.ts`, `scripts`, `getSpacesByKind`, `Milestone 23 — Días cerrados (feriados, vacaciones y cierres parciales)`, `task-4-brief.md`, `clients.ts`, `markdown-editor.tsx`, `5. Components`, `unsaved-changes.ts`, `api.ts`, `getPublicSpaces`, `index.tsx`?**
-  _High betweenness centrality (0.015) - this node is a cross-community bridge._
+- **Why does `Button()` connect `🎯 Success Metrics` to `Task 6 Report: DB layer — `src/lib/db/resourceCalendar.ts``, `event-schedule.tsx`, `Admin Service Timeline`, `🎉 Success!`, `Event Sessions & Form`, `Prisma & Email Infrastructure`, `UI Card & Drawer Components`, `Incident Management`, `route.ts`, `Social Media Links`, `Database Seeding`, `API Route Handlers`, `index.tsx`, `adminReservations.ts`, `App Layout & Fonts`, `task-6-review-pkg.md`, `snapshots.ts`, `getSpacesByKind`, `clients.ts`, `markdown-editor.tsx`, `Spaces & Resources Redesign`, `unsaved-changes.ts`, `api.ts`, `getPublicSpaces`, `index.tsx`?**
+  _High betweenness centrality (0.016) - this node is a cross-community bridge._
 - **Are the 7 inferred relationships involving `cn()` (e.g. with `BreadcrumbEllipsis()` and `BreadcrumbItem()`) actually correct?**
   _`cn()` has 7 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `husky.sh script`, `$schema`, `style` to the rest of the system?**
-  _2526 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _2533 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Admin Pages & Check-In` be split into smaller, more focused modules?**
-  _Cohesion score 0.08888888888888889 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.14444444444444443 - nodes in this community are weakly interconnected._
 - **Should `Admin API Routes & Export` be split into smaller, more focused modules?**
   _Cohesion score 0.03076923076923077 - nodes in this community are weakly interconnected._

@@ -1,6 +1,6 @@
 {
   "name": "la-nube-coworking",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -64,7 +64,7 @@
     "@tsparticles/react": "^4.0.5",
     "@tsparticles/slim": "^4.0.5",
     "@types/mdx": "^2.0.13",
-    "@vercel/blob": "^2.5.0",
+    "@vercel/blob": "^3.0.1",
     "bcryptjs": "^3.0.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -76,10 +76,10 @@
     "framer-motion": "^12.40.0",
     "jszip": "^3.10.1",
     "lucide-react": "^0.544.0",
-    "next": "15.5.9",
+    "next": "15.5.31",
     "next-auth": "^5.0.0-beta.29",
     "next-themes": "^0.4.6",
-    "nodemailer": "^7.0.13",
+    "nodemailer": "^11.1.0",
     "pg": "^8.21.0",
     "radix-ui": "^1.4.3",
     "react": "19.1.0",
@@ -126,5 +126,11 @@
     "*.{json,md,mdx,css}": [
       "prettier --write"
     ]
+  },
+  "overrides": {
+    "postcss": "^8.5.35",
+    "sharp": "^0.35.6",
+    "uuid": "^11.1.1",
+    "unzipper": "^0.12.5"
   }
 }

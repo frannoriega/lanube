@@ -71,6 +71,10 @@ const nextConfig: NextConfig = {
   // alterar el build de Vercel.
   output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
+  // `unzipper` (que usa exceljs) hace `require("@aws-sdk/client-s3")` solo para leer desde S3, algo
+  // que exceljs nunca usa. Webpack igual intenta resolverlo al empaquetar y el build falla; fuera
+  // del bundle lo resuelve Node en ejecución, y esa rama nunca se ejecuta.
+  serverExternalPackages: ["unzipper"],
   // La pantalla de aceptación de políticas (milestone 19) lee el texto fuente de dos versiones
   // con `fs` para mostrar el diff "Ver qué cambió". Sin esto, el bundle serverless de Vercel no
   // incluye los .mdx (solo los incluye compilados, vía import) y el diff fallaría en producción.

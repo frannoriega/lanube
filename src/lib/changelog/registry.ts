@@ -125,6 +125,14 @@ export const RELEASES = [
       "Los avisos de mantenimiento pueden dirigirse solo a ciertos roles o a las cuentas sin rol, y se puede pausar el pedido de reservas nuevas sin tocar lo ya reservado.",
     file: "1.4.0.md",
   },
+  {
+    version: "1.4.1",
+    date: "2026-12-22",
+    title: "Actualización de seguridad de dependencias",
+    summary:
+      "Actualizamos Next.js, el ingreso de cuentas, el envío de correos y otras piezas internas para cerrar vulnerabilidades conocidas. No cambia nada de lo que ves.",
+    file: "1.4.1.md",
+  },
 ] as const satisfies readonly Release[];
 
 /** La versión que corre: la última del registro. */
