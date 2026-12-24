@@ -1,0 +1,30 @@
+# Overlay opcional: construye y corre la app en "modo producción" (next build + next start),
+# sin compilar rutas bajo demanda. Pensado para revisar/probar a mano, NO para hot reload.
+#
+#   docker compose -f docker/docker-compose.yml -f docker/docker-compose.prod.yml up --build
+#   APP_PORT=3001 docker compose -f docker/docker-compose.yml -f docker/docker-compose.prod.yml up
+#
+# - Cada arranque del contenedor vuelve a compilar (`next build`, ~1-2 min); los cambios de
+#   código requieren `docker restart lanube-app`. Después de eso, las páginas responden al toque.
+# - El build prerenderiza páginas públicas (§19 del CLAUDE.md) y necesita la base migrada:
+#   por eso espera a que `migrate` termine.
+# - Comparte `.next/` con el modo dev (el repo está montado): al volver a dev se regenera solo.
+# - Se combina con el overlay de faketime igual que el compose base.
+services:
+  app:
+    environment:
+      # NODE_ENV=production va solo en el comando (abajo), NO acá: el entrypoint corre
+      # `npm install` con este entorno y en producción omite las devDependencies
+      # (sin la CLI de prisma falla el postinstall con «prisma: not found»).
+      # Sin el inspector de dev (9229 queda publicado pero sin nada escuchando).
+      NODE_OPTIONS: ""
+      # Auth.js solo confía en el Host automáticamente en dev; en producción sin esto
+      # responde «UntrustedHost» y no se puede iniciar sesión (el deploy real lo setea igual).
+      AUTH_TRUST_HOST: "true"
+    command:
+      - sh
+      - -c
+      - NODE_ENV=production npx next build && NODE_ENV=production exec npx next start -H 0.0.0.0
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
