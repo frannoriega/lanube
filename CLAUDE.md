@@ -38,6 +38,7 @@ npm start                       # Run production server
 # Docker
 docker compose -f docker/docker-compose.yml up --build          # Start full stack (app on :3000)
 APP_PORT=3001 docker compose -f docker/docker-compose.yml up --build  # Use a different host port
+docker compose -f docker/docker-compose.yml -f docker/docker-compose.prod.yml up --build  # Prod mode (next build + start): no on-demand compiling, no hot reload
 docker compose -f docker/docker-compose.yml up postgres mailpit # Infra only (no app container)
 docker compose -f docker/docker-compose.yml down -v             # Stop and remove volumes
 
@@ -1295,6 +1296,36 @@ changes status (`seed` / `promoted` / `done` / `parked` / `dropped`; a `dropped`
 - **Calendar cards: title (+ space) only, top-aligned** (`flex flex-col items-start justify-start` — a `<button>`
   centers vertically by default). Colors are the status; `occurrence-style.ts` is the single source for the space
   calendar's cards and its `CalendarLegend`. Exact time lives in the detail.
+
+### 24. Documentación de usuario (`/docs`)
+
+**La documentación es parte del producto** (en la interfaz se llama «Documentación», nunca «Manual»; los identificadores de código `manual/MANUAL` se quedaron). Vive en el propio sitio (`/docs`, estático, enlazado desde el pie) y
+explica el sistema a quien lo usa (sección «Cuenta» y «Usar La Nube»), y a gestión, en español, con capturas y diagramas.
+
+- **Regla: toda funcionalidad nueva o cambiada actualiza su página del manual en la misma sesión** — igual que el
+  changelog (§21) — y la fecha `updated` de esa página en el registro. Una función sin explicar en el manual no está
+  terminada. Si la pantalla cambió, se regeneran las capturas (abajo); si no existe página donde encaje, se crea.
+- **Acceso por permisos (protegido en el servidor)**: una página de la sección de gestión declara `requires: [permisos]` en el registro (cualquiera alcanza; la misma tabla de permisos del panel). **No se genera en el build**: `app/docs/gestion/[page]` es dinámica, lee la sesión (`canCurrentUserViewPage`, `lib/manual/private.ts`) y solo si hay permiso lee y envía el markdown; si no, dibuja `DocsLocked` y el texto ni se abre. Sus capturas **no están en `public/`**: viven en `src/assets/manual/private/img` y las sirve `app/docs/gestion/img/[name]` (404 igual para todo lo demás: sin sesión, sin permiso o no citada; `private, no-store`). En el markdown se citan como `/docs/gestion/img/<id>.png`; `shots.mjs` decide la carpeta con `PRIVATE_SHOTS` — **una captura que también cita una página pública (la guía de reservas y su PDF) queda pública**. Una página con `requires` **solo puede citar** imágenes privadas o públicas, nunca poner texto sensible en una página pública (`registry.test.ts` lo vigila). El índice, el inicio y «Anterior/Siguiente» además ocultan en el navegador lo que no corresponde (`canViewManualPage`, hooks en `organisms/manual/use-docs-access`; es comodidad, la protección es la del servidor); la sección entera desaparece si no queda ninguna. **Una página = una función = un permiso**: si una explicación mezcla funciones con permisos distintos, se parte en páginas. Van con `noindex` y fuera del sitemap. Lo que **no** protege: los títulos y resúmenes (están en el registro, que viaja al navegador) — no poner nada reservado ahí.
+- **Pestañas** (una explicación por opción: Claude / ChatGPT, Google / Apple…): `:::tabs` / `::tab Nombre` / `:::`, cada marcador en su línea **con línea en blanco alrededor** (si no, Prettier los pega a la lista anterior); sin títulos dentro. Agregar un asistente nuevo = agregar un `::tab` en `cuenta/asistentes-de-ia.md`. Las parte `splitManualBlocks` (`lib/manual/text.ts`) y las dibuja `DocsTabs`.
+- **Registro** `src/lib/manual/registry.ts` (`MANUAL`: secciones → páginas con `slug`, título, resumen, `file`, `updated`,
+  `pdf` opcional). El texto de cada página es `src/assets/manual/<sección>/<página>.md` (markdown común, voseo, sin
+  jerga; el público no es técnico; las secciones son `## Título` —«En esta página» lista los `##`— y las subsecciones `###`). Las páginas se dibujan con `Markdown` (`size="reading" headingIds zoomImages`; las imágenes se abren en un visor con zoom, `ZoomImage`) en `organisms/manual/docs-article.tsx`, que usan
+  `app/docs/[section]/[page]/page.tsx`: **estáticas** (`generateStaticParams`, `dynamicParams = false`,
+  **sin** `export const revalidate`) y por eso sujetas a `public-cache.test.ts`. **Tiene su propio shell** (`app/docs/layout.tsx`: barra fina, índice fijo a la izquierda, todo el ancho para el texto, «En esta página» desde `xl`), **fuera** de `(public)`: no usa el encabezado flotante, el pie, las partículas ni `Container` — es para leer, no para presentar La Nube; el botón de WhatsApp tampoco aparece. Una página nueva entra sola al
+  sitemap. `registry.test.ts` falla si un archivo no está registrado (o al revés), si una imagen/diagrama/PDF citado no
+  existe o si un enlace interno no llega a una página.
+- **Capturas reproducibles** (nunca a mano): `scripts/manual/demo-data.mjs` + `demo-content.mjs` arman un escenario
+  ficticio (personas `@ejemplo.com.ar`, reservas, eventos, noticias…) **solo en una base local descartable** (se niegan
+  si `DATABASE_URL` no es localhost) usando las rutas reales de la app; `shots.mjs [filtro]` saca las capturas
+  (`public/manual/img/<id>.png`) con marcas numeradas que se citan en el texto («1. …», «2. …»); `diagrams.mjs` hace los
+  SVG (`public/manual/diagrams`). Si movés una marca, revisá la lista numerada del texto. Entorno aislado: otro Postgres
+  (puerto propio), `NEXT_DIST_DIR` y puerto distintos, para no pisar el `npm run dev` de nadie.
+- **Guías en PDF**: una página puede ofrecer su PDF (`pdf` en el registro). `scripts/manual/build-pdf.mjs <slug>` lo arma
+  desde el markdown (pandoc + Chromium) y se versiona en `public/manual/pdf/`. Hay que regenerarlo cada vez que cambie
+  el texto o las capturas de esa guía. Su primera línea tras el `# Título` es una línea en cursiva (portada).
+- **Registro formal e institucional** (propio de un servicio estatal): se trata de «usted» o en forma impersonal («Seleccione…», «Debe consignarse…»), nunca voseo; el texto de la interfaz que se cita (botones, avisos) se transcribe tal cual. Vale también para los textos del shell de `/docs` y para la guía en PDF (regenerarla).
+- **Dicho con precisión**: el manual afirma solo lo que el sistema hace hoy (verificado en código o en pantalla). Si el
+  comportamiento tiene una arista (p. ej. un rechazo automático no lleva motivo), se dice, no se disimula.
 
 ## Testing & Seeding
 

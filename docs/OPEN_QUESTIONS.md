@@ -7,6 +7,14 @@ and get deleted from here; this file should only ever hold what's still open.
 
 Grouped by milestone. See `docs/milestones/` for the full context behind each.
 
+## Solicitudes de cambio de datos — intercambio con la persona (milestone 17)
+
+Hoy quien revisa una solicitud solo puede aprobarla o rechazarla (con motivo). Si necesita **información adicional**
+(un comprobante, una foto del documento, una gestión presencial), lo hace por fuera, por correo, y la documentación
+(`cuenta/cambio-de-datos`, `gestion/pedidos-de-cambio-de-datos`) lo dice así. Idea pendiente: permitir el
+**ida y vuelta dentro de la app** (un estado «Se pidió información» con mensajes en la solicitud) y/o **respondiendo
+al correo**. Al implementarlo, actualizar esas dos páginas del manual.
+
 ## Milestone 2 — Audit trail
 
 Cascade attribution and rollout order are resolved — see
