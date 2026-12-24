@@ -12,7 +12,8 @@ import { usePathname } from "next/navigation";
  */
 // `/policies/accept` (milestone 19): la pantalla del gate tiene una sola acción; el botón
 // flotante tapaba el diff en celulares.
-const HIDDEN_PREFIXES = ["/admin", "/user", "/policies/accept"];
+// `/docs`: la documentación es un lugar para leer; el botón flotante tapaba el índice y las capturas.
+const HIDDEN_PREFIXES = ["/admin", "/user", "/policies/accept", "/docs"];
 
 /**
  * Global floating WhatsApp button (bottom-right, public pages). Opens a wa.me chat to the

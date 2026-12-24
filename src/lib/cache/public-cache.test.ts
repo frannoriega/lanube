@@ -42,7 +42,15 @@ describe("caché del sitio público (milestone 25, P2)", () => {
   });
 
   it("ni el layout ni las páginas públicas dependen del pedido", () => {
-    const publicFiles = files(join(ROOT, "src/app/(public)"), /\.tsx$/);
+    // La documentación (`/docs`) vive fuera de `(public)` con su propio layout, pero es igual de estática.
+    const publicFiles = [
+      ...files(join(ROOT, "src/app/(public)"), /\.tsx$/),
+      // `docs/gestion` es la excepción a propósito: lee la sesión para entregar la documentación
+      // de gestión solo a quien tiene el permiso (ver `manual/private.ts`).
+      ...files(join(ROOT, "src/app/docs"), /\.tsx$/).filter(
+        (f) => !f.startsWith("src/app/docs/gestion/"),
+      ),
+    ];
     expect(publicFiles.length).toBeGreaterThan(5);
     const offenders = publicFiles.filter((f) => REQUEST_BOUND.test(code(f)));
     expect(offenders).toEqual([]);

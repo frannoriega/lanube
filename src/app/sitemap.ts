@@ -1,4 +1,5 @@
 import { getPublicSitemapEntries } from "@/lib/cache/public-reads";
+import { allManualPages, manualPath } from "@/lib/manual/registry";
 import { newsDetailPath } from "@/lib/news/url";
 import { absoluteUrl } from "@/lib/seo/metadata";
 import type { MetadataRoute } from "next";
@@ -18,12 +19,20 @@ const STATIC_PATHS = [
   "/news",
   "/policies",
   "/changelog",
+  "/docs",
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { news, events } = await getPublicSitemapEntries();
   return [
     ...STATIC_PATHS.map((path) => ({ url: absoluteUrl(path) })),
+    // Las páginas del manual salen del registro: una nueva aparece sola.
+    ...allManualPages()
+      // Las de gestión dependen del rol de quien lee: no se ofrecen a los buscadores.
+      .filter(({ page }) => !page.requires)
+      .map(({ section, page }) => ({
+        url: absoluteUrl(manualPath(section.slug, page.slug)),
+      })),
     ...news.map((post) => ({
       url: absoluteUrl(newsDetailPath(post)),
       lastModified: new Date(Number(post.updatedAt)),

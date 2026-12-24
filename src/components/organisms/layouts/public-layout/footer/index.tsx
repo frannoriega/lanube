@@ -91,6 +91,11 @@ export default async function Footer({ className }: { className?: string }) {
                   ))}
                   {/* Solo en el pie, no en la barra (milestone 28). */}
                   <li>
+                    <Link href="/docs" className="block py-2 hover:underline">
+                      Documentación
+                    </Link>
+                  </li>
+                  <li>
                     <Link
                       href="/changelog"
                       className="block py-2 hover:underline"

@@ -83,6 +83,13 @@ const nextConfig: NextConfig = {
     // Novedades (milestone 28): las páginas se generan en el build, pero si alguna se regenera en
     // el servidor tiene que poder leer su markdown.
     "/changelog/[version]": ["./src/assets/changelog/**/*.md"],
+    // Manual (`/docs`): igual que las novedades, se genera en el build pero lee sus `.md` con `fs`.
+    "/docs/[section]/[page]": ["./src/assets/manual/**/*.md"],
+    "/docs/gestion/[page]": ["./src/assets/manual/**/*.md"],
+    "/docs/gestion/img/[name]": [
+      "./src/assets/manual/**/*.md",
+      "./src/assets/manual/private/img/*.png",
+    ],
   },
   // El buildId de Next es el commit cuando se conoce (imagen de CI, milestone 28): así las rutas
   // `/_next/static/<buildId>/…` y el HTML de cada página nombran el commit del que salieron. Sin
