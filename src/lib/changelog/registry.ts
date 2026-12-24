@@ -133,6 +133,14 @@ export const RELEASES = [
       "Actualizamos Next.js, el ingreso de cuentas, el envío de correos y otras piezas internas para cerrar vulnerabilidades conocidas. No cambia nada de lo que ves.",
     file: "1.4.1.md",
   },
+  {
+    version: "1.5.0",
+    date: "2026-12-23",
+    title: "Documentación de uso en el sitio",
+    summary:
+      "Nueva sección /docs que explica cómo usar La Nube, con una guía de reservas descargable en PDF. Las páginas para el equipo de gestión solo las ve quien tiene el permiso correspondiente.",
+    file: "1.5.0.md",
+  },
 ] as const satisfies readonly Release[];
 
 /** La versión que corre: la última del registro. */
