@@ -4,6 +4,7 @@ import remarkGfm from "remark-gfm";
 import { cn } from "@/lib/utils";
 import { slugify } from "@/lib/utils/string";
 import type { ReactNode } from "react";
+import { ZoomImage } from "./zoom-image";
 
 /**
  * Renders standard (CommonMark + GFM) markdown for event descriptions. Raw HTML is NOT parsed
@@ -15,12 +16,21 @@ import type { ReactNode } from "react";
  * links open cleanly; external links open in a new tab.
  */
 
+/** Un enlace del propio sitio (`/docs/…`, `#ancla`): se abre en la misma pestaña. */
+const isInternal = (href?: string) =>
+  !!href && (href.startsWith("/") || href.startsWith("#"));
+
 const components: Components = {
-  a: ({ href, children, ...props }) => (
-    <a href={href} target="_blank" rel="noopener noreferrer" {...props}>
-      {children}
-    </a>
-  ),
+  a: ({ href, children, node: _node, ...props }) =>
+    isInternal(href) ? (
+      <a href={href} {...props}>
+        {children}
+      </a>
+    ) : (
+      <a href={href} target="_blank" rel="noopener noreferrer" {...props}>
+        {children}
+      </a>
+    ),
   // Shift every heading down one level (F2.9). This content is always embedded in a page
   // that already owns the <h1> — an event description, a news post body — so an author
   // starting with `#` produced a second h1 and a heading-order violation. The CSS above
@@ -100,12 +110,21 @@ const componentsWithIds: Components = {
   ),
 };
 
+/**
+ * Las capturas de la documentación son pantallas enteras: en el teléfono se leen chicas. Con
+ * `zoomImages` cada imagen se agranda al tocarla, en un visor encima de la página (`ZoomImage`),
+ * y se carga recién al acercarse (`loading="lazy"`).
+ */
+const zoomableImage: Components["img"] = ({ src, alt }) =>
+  typeof src === "string" ? <ZoomImage src={src} alt={alt ?? ""} /> : null;
+
 export function Markdown({
   children,
   className,
   size = "default",
   breaks = false,
   headingIds = false,
+  zoomImages = false,
 }: {
   children: string;
   className?: string;
@@ -127,7 +146,10 @@ export function Markdown({
    * títulos iguales darían `id` repetidos.
    */
   headingIds?: boolean;
+  /** Las imágenes se amplían al tocarlas, en un visor, y se cargan al acercarse (`/docs`). */
+  zoomImages?: boolean;
 }) {
+  const base = headingIds ? componentsWithIds : components;
   return (
     <div
       className={cn(
@@ -164,7 +186,7 @@ export function Markdown({
     >
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
-        components={headingIds ? componentsWithIds : components}
+        components={zoomImages ? { ...base, img: zoomableImage } : base}
       >
         {children}
       </ReactMarkdown>
